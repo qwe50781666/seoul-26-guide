@@ -1,0 +1,2308 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#F7F6F2" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="首尔跨年" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <title>首尔跨年 12.31 – 01.04</title>
+  <style>
+    :root {
+      --rpx: calc(100vw / 750);
+    }
+    @media (min-width: 431px) {
+      :root {
+        --rpx: calc(430px / 750);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #EAE7E0;
+      color: #141413;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    @media (max-width: 430px) {
+      html, body {
+        background: #F7F6F2;
+      }
+    }
+
+    /* === app.wxss === */
+/* ============================================================
+   设计定稿 · Design Tokens
+   色彩：暖白底 + 墨黑 + 赤陶（警示/重点）+ 橄榄绿（安心/完成）
+   字号：20 / 22 / 24 / 26 / 28 / 30 / 36 / 52 rpx
+   圆角：28 卡片 · 20 内嵌块/按钮 · 999 胶囊
+   ============================================================ */
+:root {
+  --bg: #F7F6F2;
+  --surface: #FFFFFF;
+  --subtle: #F2F0EB;
+  --line: #ECEAE4;
+  --line-soft: #F2F0EB;
+
+  --ink: #141413;
+  --ink-2: #44403C;
+  --muted: #78716C;
+  --faint: #A8A29E;
+
+  --accent: #C2562F;
+  --accent-soft: #FBF0EB;
+  --olive: #3F5A45;
+  --olive-soft: #EDF2EE;
+  --amber: #C4892F;
+
+  --shadow: 0 max(0.5px, calc(1 * var(--rpx))) calc(2 * var(--rpx)) rgba(20, 20, 19, 0.03), 0 calc(6 * var(--rpx)) calc(20 * var(--rpx)) rgba(20, 20, 19, 0.035);
+
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  font-size: calc(26 * var(--rpx));
+  line-height: 1.5;
+  padding-bottom: calc(48 * var(--rpx));
+  -webkit-font-smoothing: antialiased;
+}
+
+.pad-body {
+  padding: calc(24 * var(--rpx)) calc(28 * var(--rpx)) calc(40 * var(--rpx));
+}
+
+.card {
+  background: var(--surface);
+  border-radius: calc(28 * var(--rpx));
+  padding: calc(28 * var(--rpx));
+  margin-bottom: calc(24 * var(--rpx));
+  border: max(0.5px, calc(1 * var(--rpx))) solid var(--line);
+  box-shadow: var(--shadow);
+}
+
+.section-label {
+  font-size: calc(22 * var(--rpx));
+  font-weight: 700;
+  color: var(--muted);
+  letter-spacing: calc(2 * var(--rpx));
+  margin: calc(20 * var(--rpx)) calc(8 * var(--rpx)) calc(16 * var(--rpx));
+}
+
+/* 统一点按反馈 */
+.pressed {
+  opacity: 0.72;
+}
+
+.pressed-card {
+  transform: scale(0.985);
+  opacity: 0.9;
+}
+
+/* Subway & Transit Dots（首尔地铁官方色） */
+.line-dot {
+  width: calc(14 * var(--rpx));
+  height: calc(14 * var(--rpx));
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.dot-l1 { background: #0052A4; }
+.dot-l2 { background: #00A84D; }
+.dot-l4 { background: #00A5DE; }
+.dot-l5 { background: #996CAC; }
+.dot-l9 { background: #BDB092; }
+.dot-bus { background: #3A6FD8; }
+.dot-taxi { background: var(--amber); }
+.dot-walk { background: var(--faint); }
+
+/* Bottom Sheet */
+.sheet-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(20, 20, 19, 0.42);
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.sheet-panel {
+  background: var(--surface);
+  border-top-left-radius: calc(40 * var(--rpx));
+  border-top-right-radius: calc(40 * var(--rpx));
+  max-height: 84vh;
+  width: 100%;
+  box-sizing: border-box;
+  padding: calc(16 * var(--rpx)) calc(32 * var(--rpx)) calc(40 * var(--rpx));
+  padding-bottom: calc(calc(40 * var(--rpx)) + env(safe-area-inset-bottom));
+  box-shadow: 0 calc(-8 * var(--rpx)) calc(40 * var(--rpx)) rgba(20, 20, 19, 0.10);
+}
+
+.sheet-handle {
+  width: calc(64 * var(--rpx));
+  height: calc(8 * var(--rpx));
+  border-radius: calc(999 * var(--rpx));
+  background: #E2DFD7;
+  margin: 0 auto calc(24 * var(--rpx));
+}
+
+.sheet-scroll {
+  max-height: 72vh;
+}
+
+/* Fullscreen Show Card Modal */
+.modal-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(20, 20, 19, 0.86);
+  z-index: 300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(40 * var(--rpx));
+  box-sizing: border-box;
+}
+
+.modal-card {
+  background: var(--surface);
+  border-radius: calc(40 * var(--rpx));
+  padding: calc(64 * var(--rpx)) calc(40 * var(--rpx)) calc(40 * var(--rpx));
+  width: 100%;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.modal-cn {
+  font-size: calc(26 * var(--rpx));
+  color: var(--muted);
+  margin-bottom: calc(28 * var(--rpx));
+  font-weight: 600;
+}
+
+.modal-kr {
+  font-size: calc(52 * var(--rpx));
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.35;
+  margin-bottom: calc(20 * var(--rpx));
+  word-break: keep-all;
+}
+
+.modal-sub {
+  font-size: calc(24 * var(--rpx));
+  color: var(--olive);
+  margin-bottom: calc(52 * var(--rpx));
+}
+
+.modal-actions {
+  display: flex;
+  gap: calc(16 * var(--rpx));
+}
+
+.modal-copy,
+.modal-close {
+  flex: 1;
+  border-radius: calc(20 * var(--rpx));
+  padding: calc(24 * var(--rpx)) 0;
+  font-size: calc(26 * var(--rpx));
+  font-weight: 700;
+  text-align: center;
+}
+
+.modal-copy {
+  background: var(--olive-soft);
+  color: var(--olive);
+}
+
+.modal-close {
+  background: var(--ink);
+  color: #FFFFFF;
+}
+
+
+    /* Override body/app-shell layout for mobile web shell */
+    body {
+      background-color: #EAE7E0;
+      padding-bottom: 0;
+    }
+    @media (max-width: 430px) {
+      body {
+        background-color: var(--bg);
+      }
+    }
+
+    .app-shell {
+      max-width: 430px;
+      min-height: 100vh;
+      margin: 0 auto;
+      background: var(--bg);
+      position: relative;
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: calc(120 * var(--rpx) + env(safe-area-inset-bottom));
+      box-shadow: 0 0 40px rgba(20, 20, 19, 0.06);
+    }
+    @media (max-width: 430px) {
+      .app-shell {
+        box-shadow: none;
+      }
+    }
+
+    /* Clickable press states matching hover-class */
+    .clickable {
+      cursor: pointer;
+      user-select: none;
+    }
+    .press-fade:active {
+      opacity: 0.72;
+    }
+    .press-card:active {
+      transform: scale(0.985);
+      opacity: 0.9;
+    }
+
+    /* === itinerary.wxss === */
+/* ============ 顶部栏 ============ */
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: calc(12 * var(--rpx)) calc(28 * var(--rpx)) calc(16 * var(--rpx));
+  background: var(--bg);
+}
+
+.top-left {
+  display: flex;
+  align-items: baseline;
+  gap: calc(16 * var(--rpx));
+}
+
+.top-title {
+  font-size: calc(36 * var(--rpx));
+  font-weight: 800;
+  color: var(--ink);
+  letter-spacing: max(0.5px, calc(1 * var(--rpx)));
+}
+
+.top-date {
+  font-size: calc(24 * var(--rpx));
+  color: var(--muted);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: max(0.5px, calc(1 * var(--rpx)));
+}
+
+.hotel-pill {
+  background: var(--surface);
+  border: max(0.5px, calc(1 * var(--rpx))) solid var(--line);
+  border-radius: calc(999 * var(--rpx));
+  padding: calc(10 * var(--rpx)) calc(22 * var(--rpx));
+  font-size: calc(22 * var(--rpx));
+  font-weight: 700;
+  color: var(--ink);
+  box-shadow: var(--shadow);
+}
+
+/* ============ 吸顶 5 天选择条 ============ */
+.day-nav-wrap {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(247, 246, 242, 0.96);
+  padding: calc(8 * var(--rpx)) calc(28 * var(--rpx)) calc(18 * var(--rpx));
+  border-bottom: max(0.5px, calc(1 * var(--rpx))) solid var(--line);
+}
+
+.day-tabs {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: calc(12 * var(--rpx));
+}
+
+.day-pill {
+  background: var(--surface);
+  border: max(0.5px, calc(1 * var(--rpx))) solid var(--line);
+  border-radius: calc(20 * var(--rpx));
+  padding: calc(14 * var(--rpx)) calc(4 * var(--rpx)) calc(12 * var(--rpx));
+  text-align: center;
+  color: var(--ink);
+}
+
+.day-pill.active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #FFFFFF;
+  box-shadow: 0 calc(6 * var(--rpx)) calc(16 * var(--rpx)) rgba(20, 20, 19, 0.16);
+}
+
+.dp-d {
+  font-size: calc(24 * var(--rpx));
+  font-weight: 700;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+}
+
+.dp-w {
+  font-size: calc(20 * var(--rpx));
+  color: var(--muted);
+  margin-top: calc(2 * var(--rpx));
+  line-height: 1.3;
+}
+
+.day-pill.active .dp-w {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+/* ============ 当日动线简卡 ============ */
+.route-card {
+  background: var(--surface);
+  border-radius: calc(28 * var(--rpx));
+  padding: calc(24 * var(--rpx));
+  margin-bottom: calc(8 * var(--rpx));
+  border: max(0.5px, calc(1 * var(--rpx))) solid var(--line);
+  box-shadow: var(--shadow);
+}
+
+.route-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: calc(16 * var(--rpx));
+  margin-bottom: calc(18 * var(--rpx));
+}
+
+.route-chain {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(4 * var(--rpx)) calc(8 * var(--rpx));
+  line-height: 1.5;
+}
+
+.r-node {
+  font-size: calc(26 * var(--rpx));
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.r-sep {
+  font-size: calc(24 * var(--rpx));
+  color: var(--faint);
+}
+
+.people-pill {
+  font-size: calc(20 * var(--rpx));
+  font-weight: 700;
+  color: var(--olive);
+  background: var(--olive-soft);
+  padding: calc(4 * var(--rpx)) calc(16 * var(--rpx));
+  border-radius: calc(999 * var(--rpx));
+  flex-shrink: 0;
+  margin-top: calc(4 * var(--rpx));
+}
+
+.route-tip {
+  font-size: calc(22 * var(--rpx));
+  font-weight: 600;
+  line-height: 1.55;
+  padding: calc(14 * var(--rpx)) calc(18 * var(--rpx));
+  border-radius: calc(16 * var(--rpx));
+}
+
+.tip-warn {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.tip-calm {
+  background: var(--olive-soft);
+  color: var(--olive);
+}
+
+/* ============ 时间轴 ============
+   竖线与时间列中心对齐（calc(71 * var(--rpx))），交通说明与景点标题左对齐（calc(137 * var(--rpx))） */
+.timeline-list {
+  padding-bottom: calc(8 * var(--rpx));
+}
+
+.transit-row {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  padding: calc(14 * var(--rpx)) calc(8 * var(--rpx)) calc(14 * var(--rpx)) 0;
+}
+
+.transit-row::before {
+  content: "";
+  position: absolute;
+  left: calc(70 * var(--rpx));
+  top: 0;
+  bottom: 0;
+  border-left: calc(2 * var(--rpx)) dashed #DAD6CD;
+}
+
+.transit-row.is-first::before {
+  top: calc(30 * var(--rpx));
+}
+
+.transit-rail {
+  width: calc(137 * var(--rpx));
+  padding-left: calc(64 * var(--rpx));
+  padding-top: calc(11 * var(--rpx));
+  box-sizing: border-box;
+  display: flex;
+  flex-shrink: 0;
+}
+
+.transit-rail .line-dot {
+  position: relative;
+  z-index: 1;
+  box-shadow: 0 0 0 calc(6 * var(--rpx)) var(--bg);
+}
+
+.transit-txt {
+  flex: 1;
+  font-size: calc(22 * var(--rpx));
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+
+/* ============ 景点卡片 ============ */
+.spot-row-card {
+  display: flex;
+  align-items: center;
+  gap: calc(20 * var(--rpx));
+  background: var(--surface);
+  border-radius: calc(28 * var(--rpx));
+  padding: calc(24 * var(--rpx));
+  border: max(0.5px, calc(1 * var(--rpx))) solid var(--line);
+  box-shadow: var(--shadow);
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.spot-left {
+  width: calc(92 * var(--rpx));
+  flex-shrink: 0;
+  align-self: flex-start;
+  text-align: center;
+}
+
+.spot-time {
+  font-size: calc(30 * var(--rpx));
+  font-weight: 800;
+  color: var(--ink);
+  line-height: calc(44 * var(--rpx));
+  font-variant-numeric: tabular-nums;
+}
+
+.spot-mid {
+  flex: 1;
+  min-width: 0;
+}
+
+.spot-title {
+  font-size: calc(30 * var(--rpx));
+  font-weight: 700;
+  color: var(--ink);
+  line-height: calc(44 * var(--rpx));
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.spot-one {
+  font-size: calc(24 * var(--rpx));
+  color: var(--muted);
+  margin-top: calc(4 * var(--rpx));
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.spot-meta {
+  display: flex;
+  align-items: center;
+  gap: calc(12 * var(--rpx));
+  margin-top: calc(12 * var(--rpx));
+}
+
+.spot-tag {
+  font-size: calc(20 * var(--rpx));
+  font-weight: 700;
+  line-height: 1.5;
+  padding: calc(2 * var(--rpx)) calc(12 * var(--rpx));
+  border-radius: calc(999 * var(--rpx));
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.tag-accent {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.tag-olive {
+  background: var(--olive-soft);
+  color: var(--olive);
+}
+
+.tag-neutral {
+  background: var(--subtle);
+  color: var(--muted);
+}
+
+.spot-hint {
+  font-size: calc(20 * var(--rpx));
+  color: var(--faint);
+  white-space: nowrap;
+}
+
+.spot-thumb {
+  width: calc(116 * var(--rpx));
+  height: calc(116 * var(--rpx));
+  border-radius: calc(20 * var(--rpx));
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.spot-thumb-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* ============ 详情 Bottom Sheet ============ */
+.sheet-banner {
+  position: relative;
+  height: calc(260 * var(--rpx));
+  border-radius: calc(28 * var(--rpx));
+  overflow: hidden;
+  margin-bottom: calc(24 * var(--rpx));
+}
+
+.sheet-banner-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.sheet-banner-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(to top, rgba(20, 20, 19, 0.80) 0%, rgba(20, 20, 19, 0.28) 55%, rgba(20, 20, 19, 0.05) 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: calc(24 * var(--rpx)) calc(28 * var(--rpx));
+}
+
+.sheet-time-badge {
+  align-self: flex-start;
+  background: rgba(255, 255, 255, 0.2);
+  border: max(0.5px, calc(1 * var(--rpx))) solid rgba(255, 255, 255, 0.28);
+  color: #FFFFFF;
+  font-size: calc(20 * var(--rpx));
+  font-weight: 700;
+  padding: calc(4 * var(--rpx)) calc(16 * var(--rpx));
+  border-radius: calc(999 * var(--rpx));
+  margin-bottom: calc(12 * var(--rpx));
+  font-variant-numeric: tabular-nums;
+}
+
+.sheet-title {
+  color: #FFFFFF;
+  font-size: calc(32 * var(--rpx));
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.sheet-kr {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: calc(24 * var(--rpx));
+  margin-top: calc(4 * var(--rpx));
+}
+
+.sheet-actions {
+  display: flex;
+  gap: calc(16 * var(--rpx));
+  margin-bottom: calc(24 * var(--rpx));
+}
+
+.btn-primary,
+.btn-secondary {
+  flex: 1;
+  border-radius: calc(20 * var(--rpx));
+  padding: calc(24 * var(--rpx)) calc(16 * var(--rpx));
+  text-align: center;
+  font-size: calc(26 * var(--rpx));
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.btn-primary {
+  background: var(--ink);
+  color: #FFFFFF;
+}
+
+.btn-secondary {
+  background: var(--subtle);
+  color: var(--ink);
+}
+
+.sheet-transit-card {
+  background: var(--bg);
+  border-radius: calc(20 * var(--rpx));
+  padding: calc(20 * var(--rpx)) calc(24 * var(--rpx));
+  margin-bottom: calc(24 * var(--rpx));
+}
+
+.st-label {
+  font-size: calc(22 * var(--rpx));
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: calc(10 * var(--rpx));
+}
+
+.st-body {
+  display: flex;
+  align-items: flex-start;
+  gap: calc(14 * var(--rpx));
+}
+
+.st-dot {
+  margin-top: calc(13 * var(--rpx));
+}
+
+.st-text {
+  flex: 1;
+  font-size: calc(26 * var(--rpx));
+  line-height: 1.6;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.sheet-details {
+  padding: 0 calc(4 * var(--rpx)) calc(8 * var(--rpx));
+}
+
+.sheet-li {
+  display: flex;
+  align-items: flex-start;
+  gap: calc(14 * var(--rpx));
+  margin-bottom: calc(16 * var(--rpx));
+  font-size: calc(26 * var(--rpx));
+  color: var(--ink-2);
+  line-height: 1.65;
+}
+
+.li-bullet {
+  color: var(--olive);
+  font-weight: 800;
+}
+
+.li-text {
+  flex: 1;
+}
+
+.sheet-warn {
+  margin-top: calc(8 * var(--rpx));
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-radius: calc(20 * var(--rpx));
+  padding: calc(20 * var(--rpx)) calc(24 * var(--rpx));
+  font-size: calc(24 * var(--rpx));
+  font-weight: 600;
+  line-height: 1.55;
+}
+
+/* ============ 酒店 Bottom Sheet ============ */
+.hotel-sheet-head {
+  margin-bottom: calc(24 * var(--rpx));
+  padding: 0 calc(4 * var(--rpx));
+}
+
+.hs-title {
+  font-size: calc(32 * var(--rpx));
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.4;
+}
+
+.hs-kr {
+  font-size: calc(24 * var(--rpx));
+  color: var(--muted);
+  margin-top: calc(6 * var(--rpx));
+}
+
+.hs-meta {
+  background: var(--bg);
+  border-radius: calc(20 * var(--rpx));
+  padding: calc(22 * var(--rpx)) calc(24 * var(--rpx));
+  margin-bottom: calc(24 * var(--rpx));
+}
+
+.hs-row {
+  display: flex;
+  gap: calc(20 * var(--rpx));
+  font-size: calc(24 * var(--rpx));
+  line-height: 1.6;
+  margin-bottom: calc(12 * var(--rpx));
+}
+
+.hs-row:last-child {
+  margin-bottom: 0;
+}
+
+.hs-k {
+  color: var(--muted);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.hs-v {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+
+    /* === pitfalls.wxss === */
+/* ============ 红灯死线 ============ */
+.deadline-card {
+  display: flex;
+  align-items: center;
+  gap: calc(22 * var(--rpx));
+  background: var(--surface);
+  border-radius: calc(28 * var(--rpx));
+  padding: calc(22 * var(--rpx)) calc(24 * var(--rpx));
+  margin-bottom: calc(16 * var(--rpx));
+  border: max(0.5px, calc(1 * var(--rpx))) solid var(--line);
+  box-shadow: var(--shadow);
+}
+
+.dl-date {
+  width: calc(100 * var(--rpx));
+  padding: calc(16 * var(--rpx)) 0;
+  border-radius: calc(18 * var(--rpx));
+  background: var(--accent);
+  color: #FFFFFF;
+  font-size: calc(24 * var(--rpx));
+  font-weight: 800;
+  text-align: center;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: max(0.5px, calc(1 * var(--rpx)));
+}
+
+.dl-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.dl-title {
+  font-size: calc(28 * var(--rpx));
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.45;
+}
+
+.dl-action {
+  font-size: calc(22 * var(--rpx));
+  color: var(--muted);
+  margin-top: calc(4 * var(--rpx));
+  line-height: 1.55;
+}
+
+/* ============ 折叠避坑列表 ============ */
+.acc-card {
+  padding: calc(4 * var(--rpx)) calc(28 * var(--rpx));
+}
+
+.acc-item {
+  padding: calc(26 * var(--rpx)) 0;
+  border-bottom: max(0.5px, calc(1 * var(--rpx))) solid var(--line-soft);
+}
+
+.acc-item:last-child {
+  border-bottom: none;
+}
+
+.acc-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(16 * var(--rpx));
+}
+
+.acc-left {
+  display: flex;
+  align-items: center;
+  gap: calc(16 * var(--rpx));
+  flex: 1;
+  min-width: 0;
+}
+
+.lv-dot {
+  width: calc(12 * var(--rpx));
+  height: calc(12 * var(--rpx));
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.lv-red {
+  background: var(--accent);
+}
+
+.lv-amber {
+  background: var(--amber);
+}
+
+.acc-title {
+  font-size: calc(26 * var(--rpx));
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.5;
+}
+
+.acc-arrow {
+  display: inline-block;
+  width: calc(30 * var(--rpx));
+  text-align: center;
+  font-size: calc(30 * var(--rpx));
+  line-height: 1;
+  color: var(--faint);
+  flex-shrink: 0;
+  transform: rotate(90deg);
+  transition: transform 0.2s ease;
+}
+
+.acc-arrow.open {
+  transform: rotate(-90deg);
+}
+
+.acc-body {
+  margin-top: calc(18 * var(--rpx));
+  padding: calc(18 * var(--rpx)) calc(22 * var(--rpx));
+  background: var(--bg);
+  border-radius: calc(20 * var(--rpx));
+}
+
+.acc-summary {
+  font-size: calc(24 * var(--rpx));
+  font-weight: 700;
+  color: var(--olive);
+  line-height: 1.5;
+  margin-bottom: calc(8 * var(--rpx));
+}
+
+.acc-detail {
+  font-size: calc(24 * var(--rpx));
+  color: var(--ink-2);
+  line-height: 1.65;
+}
+
+/* ============ 铁律宫格 ============ */
+.rules-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: calc(14 * var(--rpx));
+}
+
+.rule-card {
+  background: var(--surface);
+  border-radius: calc(24 * var(--rpx));
+  padding: calc(26 * var(--rpx)) calc(16 * var(--rpx)) calc(24 * var(--rpx));
+  text-align: center;
+  border: max(0.5px, calc(1 * var(--rpx))) solid var(--line);
+  box-shadow: var(--shadow);
+}
+
+.rule-icon {
+  font-size: calc(36 * var(--rpx));
+  line-height: 1.2;
+  margin-bottom: calc(10 * var(--rpx));
+}
+
+.rule-title {
+  font-size: calc(24 * var(--rpx));
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: calc(6 * var(--rpx));
+}
+
+.rule-desc {
+  font-size: calc(20 * var(--rpx));
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+
+    /* === tools.wxss === */
+/* ============ 韩语急救宫格 ============ */
+.phrase-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: calc(16 * var(--rpx));
+  margin-bottom: calc(8 * var(--rpx));
+}
+
+.phrase-tile {
+  background: var(--surface);
+  border-radius: calc(28 * var(--rpx));
+  padding: calc(26 * var(--rpx)) calc(24 * var(--rpx));
+  border: max(0.5px, calc(1 * var(--rpx))) solid var(--line);
+  box-shadow: var(--shadow);
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.pt-top {
+  display: flex;
+  align-items: center;
+  gap: calc(12 * var(--rpx));
+  margin-bottom: calc(12 * var(--rpx));
+}
+
+.pt-icon {
+  font-size: calc(32 * var(--rpx));
+  line-height: 1.2;
+}
+
+.pt-label {
+  font-size: calc(28 * var(--rpx));
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.pt-kr {
+  font-size: calc(22 * var(--rpx));
+  color: var(--olive);
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ============ 汇率速算 ============ */
+.conv-row {
+  display: flex;
+  align-items: center;
+  gap: calc(16 * var(--rpx));
+}
+
+.conv-input {
+  flex: 1;
+  min-width: 0;
+  height: calc(88 * var(--rpx));
+  line-height: calc(88 * var(--rpx));
+  padding: 0 calc(24 * var(--rpx));
+  border: max(0.5px, calc(1 * var(--rpx))) solid var(--line);
+  border-radius: calc(20 * var(--rpx));
+  font-size: calc(30 * var(--rpx));
+  font-weight: 700;
+  background: var(--bg);
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.conv-ph {
+  color: var(--faint);
+  font-weight: 500;
+  font-size: calc(26 * var(--rpx));
+}
+
+.conv-arrow {
+  color: var(--faint);
+  font-weight: 700;
+  font-size: calc(28 * var(--rpx));
+  flex-shrink: 0;
+}
+
+.quick-chips {
+  display: flex;
+  gap: calc(12 * var(--rpx));
+  margin-top: calc(20 * var(--rpx));
+  flex-wrap: wrap;
+}
+
+.chip-btn {
+  background: var(--subtle);
+  border-radius: calc(999 * var(--rpx));
+  padding: calc(10 * var(--rpx)) calc(22 * var(--rpx));
+  font-size: calc(22 * var(--rpx));
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+/* ============ 清单与进度 ============ */
+.list-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: calc(20 * var(--rpx)) calc(8 * var(--rpx)) calc(16 * var(--rpx));
+}
+
+.list-label {
+  margin: 0;
+}
+
+.progress-pill {
+  background: var(--olive-soft);
+  color: var(--olive);
+  font-size: calc(22 * var(--rpx));
+  font-weight: 700;
+  padding: calc(4 * var(--rpx)) calc(18 * var(--rpx));
+  border-radius: calc(999 * var(--rpx));
+  font-variant-numeric: tabular-nums;
+}
+
+.check-card {
+  padding: calc(4 * var(--rpx)) calc(28 * var(--rpx));
+}
+
+.check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: calc(18 * var(--rpx));
+  padding: calc(22 * var(--rpx)) 0;
+  border-bottom: max(0.5px, calc(1 * var(--rpx))) solid var(--line-soft);
+}
+
+.check-item:last-child {
+  border-bottom: none;
+}
+
+.check-box {
+  width: calc(36 * var(--rpx));
+  height: calc(36 * var(--rpx));
+  box-sizing: border-box;
+  border-radius: calc(10 * var(--rpx));
+  border: calc(3 * var(--rpx)) solid #D6D3CD;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(22 * var(--rpx));
+  font-weight: 800;
+  color: #FFFFFF;
+  flex-shrink: 0;
+  margin-top: calc(2 * var(--rpx));
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.check-box.on {
+  background: var(--olive);
+  border-color: var(--olive);
+}
+
+.check-txt {
+  flex: 1;
+  font-size: calc(26 * var(--rpx));
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+.check-item.checked .check-txt {
+  text-decoration: line-through;
+  color: var(--faint);
+}
+
+
+    /* Web-specific adjustments for subpage nav bars, bottom tab bar, sheets & modals */
+    .subpage-nav {
+      background: var(--bg);
+      text-align: center;
+      font-size: calc(32 * var(--rpx));
+      font-weight: 700;
+      color: var(--ink);
+      padding: calc(20 * var(--rpx)) calc(28 * var(--rpx)) calc(8 * var(--rpx));
+      letter-spacing: calc(1 * var(--rpx));
+    }
+
+    .tab-page {
+      display: none;
+    }
+    .tab-page.active {
+      display: block;
+    }
+
+    .tab-bar {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 0;
+      width: 100%;
+      max-width: 430px;
+      background: #FFFFFF;
+      border-top: 0.5px solid rgba(20, 20, 19, 0.08);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding-top: calc(10 * var(--rpx));
+      padding-bottom: calc(10 * var(--rpx) + env(safe-area-inset-bottom));
+      z-index: 120;
+    }
+
+    .tab-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: calc(4 * var(--rpx));
+      padding: calc(6 * var(--rpx)) 0;
+      color: #A8A29E;
+      font-size: calc(22 * var(--rpx));
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+    }
+    .tab-btn.active {
+      color: #141413;
+      font-weight: 800;
+    }
+    .tab-icon {
+      width: calc(40 * var(--rpx));
+      height: calc(40 * var(--rpx));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .tab-icon svg {
+      width: 100%;
+      height: 100%;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .tab-btn.active .tab-icon svg {
+      stroke-width: 2.2;
+    }
+
+    /* Constrain overlays to 430px shell on desktop */
+    .sheet-mask {
+      display: none;
+      align-items: center;
+    }
+    .sheet-mask.open {
+      display: flex;
+    }
+    .sheet-panel {
+      max-width: 430px;
+      margin: 0 auto;
+    }
+    .sheet-scroll {
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .modal-mask {
+      display: none;
+    }
+    .modal-mask.open {
+      display: flex;
+    }
+    .modal-card {
+      max-width: calc(430px - 80 * var(--rpx));
+    }
+
+    /* Input reset for browser parity */
+    .conv-input {
+      outline: none;
+      box-sizing: border-box;
+      width: 100%;
+      min-width: 0;
+      font-family: inherit;
+    }
+    .conv-input::placeholder {
+      color: var(--faint);
+      font-weight: 500;
+      font-size: calc(26 * var(--rpx));
+    }
+
+    /* Toast matching wx.showToast */
+    .wx-toast {
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%) scale(0.96);
+      background: rgba(20, 20, 19, 0.88);
+      color: #FFFFFF;
+      font-size: calc(25 * var(--rpx));
+      font-weight: 600;
+      padding: calc(18 * var(--rpx)) calc(32 * var(--rpx));
+      border-radius: calc(18 * var(--rpx));
+      max-width: min(82vw, 340px);
+      text-align: center;
+      z-index: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.16s ease, transform 0.16s ease;
+    }
+    .wx-toast.show {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ==================== Tab 1: 行程 ==================== -->
+    <div id="page-itinerary" class="tab-page active">
+      <div class="top-bar">
+        <div class="top-left">
+          <span class="top-title">首尔跨年</span>
+          <span class="top-date">12.31 – 01.04</span>
+        </div>
+        <div class="hotel-pill clickable press-fade" id="btn-open-hotel">🏨 酒店 · 司机卡</div>
+      </div>
+
+      <div class="day-nav-wrap">
+        <div class="day-tabs" id="day-tabs"></div>
+      </div>
+
+      <div class="pad-body">
+        <div class="route-card" id="route-card"></div>
+        <div class="timeline-list" id="timeline-list"></div>
+      </div>
+    </div>
+
+    <!-- ==================== Tab 2: 避坑 ==================== -->
+    <div id="page-pitfalls" class="tab-page">
+      <div class="subpage-nav">避坑</div>
+      <div class="pad-body">
+        <div class="section-label">3 条红灯死线</div>
+        <div id="deadlines-list"></div>
+
+        <div class="section-label">更多避坑（点击展开）</div>
+        <div class="card acc-card" id="pitfalls-list"></div>
+
+        <div class="section-label">4 人隐形铁律</div>
+        <div class="rules-grid" id="rules-grid"></div>
+      </div>
+    </div>
+
+    <!-- ==================== Tab 3: 工具 ==================== -->
+    <div id="page-tools" class="tab-page">
+      <div class="subpage-nav">工具</div>
+      <div class="pad-body">
+        <div class="section-label">韩语亮屏急救卡（点击放大给对方看）</div>
+        <div class="phrase-grid" id="phrase-grid"></div>
+
+        <div class="section-label">汇率速算（1 CNY ≈ 190 KRW）</div>
+        <div class="card">
+          <div class="conv-row">
+            <input class="conv-input" id="input-krw" type="text" inputmode="decimal" placeholder="韩元 ₩" />
+            <span class="conv-arrow">⇄</span>
+            <input class="conv-input" id="input-cny" type="text" inputmode="decimal" placeholder="人民币 ¥" />
+          </div>
+          <div class="quick-chips">
+            <div class="chip-btn clickable press-fade" data-val="15000">1.5万退税</div>
+            <div class="chip-btn clickable press-fade" data-val="30000">3万</div>
+            <div class="chip-btn clickable press-fade" data-val="50000">5万</div>
+            <div class="chip-btn clickable press-fade" data-val="100000">10万</div>
+          </div>
+        </div>
+
+        <div class="list-head">
+          <span class="section-label list-label">行前必带清单</span>
+          <span class="progress-pill" id="checklist-progress">0 / 0</span>
+        </div>
+        <div class="card check-card" id="checklist-card"></div>
+      </div>
+    </div>
+
+    <!-- ==================== 底部 Tab Bar ==================== -->
+    <nav class="tab-bar" aria-label="主导航">
+      <div class="tab-btn active" data-tab="itinerary">
+        <div class="tab-icon">
+          <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="3"></rect><path d="M8 2v4M16 2v4M3 10h18"></path></svg>
+        </div>
+        <span>行程</span>
+      </div>
+      <div class="tab-btn" data-tab="pitfalls">
+        <div class="tab-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 3L2.8 19.5a1.5 1.5 0 0 0 1.3 2.2h15.8a1.5 1.5 0 0 0 1.3-2.2L12 3z"></path><path d="M12 10v4.5M12 17.5h.01"></path></svg>
+        </div>
+        <span>避坑</span>
+      </div>
+      <div class="tab-btn" data-tab="tools">
+        <div class="tab-icon">
+          <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"></rect><path d="M9 9h6M9 13h6M9 17h4"></path></svg>
+        </div>
+        <span>工具</span>
+      </div>
+    </nav>
+  </div>
+
+  <!-- ==================== 景点详情 Bottom Sheet ==================== -->
+  <div class="sheet-mask" id="spot-sheet-mask">
+    <div class="sheet-panel" id="spot-sheet-panel">
+      <div class="sheet-handle"></div>
+      <div class="sheet-scroll" id="spot-sheet-content"></div>
+    </div>
+  </div>
+
+  <!-- ==================== 酒店信息 Bottom Sheet ==================== -->
+  <div class="sheet-mask" id="hotel-sheet-mask">
+    <div class="sheet-panel" id="hotel-sheet-panel">
+      <div class="sheet-handle"></div>
+      <div id="hotel-sheet-content"></div>
+    </div>
+  </div>
+
+  <!-- ==================== 全屏韩语亮屏大字 Modal ==================== -->
+  <div class="modal-mask" id="modal-mask">
+    <div class="modal-card" id="modal-card">
+      <div class="modal-cn" id="modal-cn"></div>
+      <div class="modal-kr" id="modal-kr"></div>
+      <div class="modal-sub" id="modal-sub"></div>
+      <div class="modal-actions">
+        <div class="modal-copy clickable press-fade" id="modal-copy-btn">复制韩文</div>
+        <div class="modal-close clickable press-fade" id="modal-close-btn">关闭</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wx-toast" id="wx-toast"></div>
+
+  <script>
+    const GUIDE_DATA = (function () {
+      const module = { exports: {} };
+const HOTEL_INFO = {
+  name: "首尔汝矣岛肯辛顿酒店",
+  krName: "켄싱턴 호텔 여의도",
+  address: "서울 영등포구 국회대로76길 16",
+  taxiPhrase: "여의도 켄싱턴 호텔로 가주세요",
+  flights: "去 12.31 09:10–12:15 · 返 01.04 20:05–21:20",
+  transit: "机场大巴 6007路(공항버스 6007번)门口停 · 9号线 国会议事堂站(국회의사당역) 1号口(1번 출구)步行5分"
+};
+
+const DAY_TABS = [
+  { day: 1, date: "12.31", tag: "跨年" },
+  { day: 2, date: "01.01", tag: "汉南" },
+  { day: 3, date: "01.02", tag: "圣水" },
+  { day: 4, date: "01.03", tag: "变美" },
+  { day: 5, date: "01.04", tag: "返程" }
+];
+
+const DAYS_DATA = {
+  1: {
+    people: "2人先行",
+    routeNodes: ["酒店", "明洞理发", "广藏市场", "东大门nyunyu", "DDP"],
+    tip: "提前约好 15:45 理发，18:00 先吃广藏市场，再逛东大门到跨年",
+    tipType: "warn",
+    spots: [
+      {
+        startTime: "12:15",
+        timeRange: "12:15–15:00",
+        shortTitle: "肯辛顿酒店入住",
+        fullTitle: "首尔汝矣岛肯辛顿酒店入住",
+        oneLiner: "买T-money卡 · 6007大巴直达门口",
+        tag: "直达",
+        tagType: "olive",
+        transitDot: "dot-bus",
+        transitText: "机场大巴 6007路(공항버스 6007번)：仁川机场(인천공항) T1 6B / T2 26 乘车 → 肯辛顿酒店门口(켄싱턴호텔 여의도)下车，约75分",
+        kr: "켄싱턴 호텔 여의도",
+        img: "./assets/spot-01.jpg",
+        grad: "linear-gradient(135deg, #1E293B, #334155)",
+        details: [
+          "下机先在便利店买 T-money 卡并充 30,000₩ 现金（地铁公交必用）。",
+          "仁川 T1（6B站台）/ T2（26站台）乘 6007 路停在酒店正门口，放好行李 15:10 准时出发去明洞。"
+        ],
+        warn: ""
+      },
+      {
+        startTime: "15:45",
+        timeRange: "15:45–17:15",
+        shortTitle: "JUNO Hair 理发",
+        fullTitle: "明洞理发 · JUNO HAIR 明洞街店",
+        oneLiner: "剪发+造型约1小时，需提前1周预约",
+        tag: "需预约",
+        tagType: "accent",
+        transitDot: "dot-l4",
+        transitText: "地铁 9号线(9호선) 国会议事堂站(국회의사당역) → 铜雀站(동작역) 换 4号线(4호선) → 明洞站(명동역)，约35分",
+        kr: "준오헤어 명동스트리트점",
+        img: "./assets/spot-02.jpg",
+        grad: "linear-gradient(135deg, #27272A, #52525B)",
+        details: [
+          "只做「剪发 + 韩式吹风造型」（1–1.5h），避开 3h+ 烫染。",
+          "提前存好 2–3 张发型参考图，明洞街店支持英文/中文沟通。",
+          "时间充裕可顺路在新世界百货本馆前花 10 分钟拍巨幕灯光墙。"
+        ],
+        warn: "务必提前预约 15:45–16:00 进店，避免挤压晚饭时间"
+      },
+      {
+        startTime: "17:45",
+        timeRange: "17:45–19:30",
+        shortTitle: "广藏市场生牛肉",
+        fullTitle: "广藏市场 · 富村生牛肉",
+        oneLiner: "先吃饭防截单 · 生牛肉活章鱼",
+        tag: "必吃",
+        tagType: "accent",
+        transitDot: "dot-l1",
+        transitText: "地铁 4号线(4호선) 明洞站(명동역) → 东大门站(동대문역) 换 1号线(1호선) → 钟路5街站(종로5가역) 8号口(8번 출구)，约15分",
+        kr: "광장시장 부촌육회",
+        img: "./assets/spot-03.jpg",
+        grad: "linear-gradient(135deg, #451A03, #78350F)",
+        details: [
+          "必点生牛肉拌活章鱼（육회탕탕이）+ 现煎绿豆饼，人多去二号店。",
+          "18:00 到稳妥避开 21:30 关门；备少量韩元现金买小吃，也可从明洞打车约 8 分钟过来。"
+        ],
+        warn: "千万别把逛街排在吃饭前，生牛肉胡同晚间极易截单售罄！"
+      },
+      {
+        startTime: "19:45",
+        timeRange: "19:45–22:00",
+        shortTitle: "东大门 nyunyu",
+        fullTitle: "东大门 nyunyu 旗舰店 & 周边买手店",
+        oneLiner: "开到凌晨5点 · 就在DDP旁不折返",
+        tag: "通宵",
+        tagType: "olive",
+        transitDot: "dot-l1",
+        transitText: "地铁 1号线(1호선) 钟路5街站(종로5가역) 坐1站 → 东大门站(동대문역)，约5分",
+        kr: "뉴뉴 동대문점",
+        img: "./assets/spot-04.jpg",
+        grad: "linear-gradient(135deg, #312E81, #4338CA)",
+        details: [
+          "东大门本馆比明洞店更大，饰品/包袋/帽子全，开到凌晨 5 点（也可打车约 5 分钟）。",
+          "顺便逛旁边 MIMILINE、APM Place，22:00 暖和着步行去 DDP。"
+        ],
+        warn: ""
+      },
+      {
+        startTime: "22:30",
+        timeRange: "22:30–00:30",
+        shortTitle: "DDP 跨年倒计时",
+        fullTitle: "东大门 DDP 跨年倒计时",
+        oneLiner: "烟花+建筑光影 · 01:30前坐地铁",
+        tag: "烟花",
+        tagType: "accent",
+        transitDot: "dot-walk",
+        transitText: "从东大门 nyunyu 步行约6分钟直达 DDP(동대문디자인플라자)",
+        kr: "동대문디자인플라자",
+        img: "https://images.unsplash.com/photo-1546874177-9e664104314e?auto=format&fit=crop&w=800&q=75",
+        grad: "linear-gradient(135deg, #1E1B4B, #4C1D95)",
+        details: [
+          "建筑流线光影秀 + 跨年烟花 + DJ 演出，2/4/5号线疏散最快。",
+          "回酒店：东大门历史文化公园站(동대문역사문화공원역) 乘 4号线(4호선)→铜雀站(동작역)换 9号线(9호선)，或 2号线(2호선)→堂山站(당산역)换 9号线(9호선) → 国会议事堂站(국회의사당역) 1号口(1번 출구)。",
+          "室外 -5°C 至 -10°C，贴满暖宝宝并戴手套耳罩。"
+        ],
+        warn: "跨年夜地铁延至约凌晨2点，务必 01:30 前进站回酒店，别等打车！"
+      }
+    ]
+  },
+  2: {
+    people: "4人合体",
+    routeNodes: ["IFC汇合", "汉南洞", "弘大烤肉", "真神堂酒吧"],
+    tip: "现代百货元旦闭馆（已调到1月4日），今天先逛汉南洞再去弘大",
+    tipType: "warn",
+    spots: [
+      {
+        startTime: "上午",
+        timeRange: "上午–13:30",
+        shortTitle: "酒店汇合 · IFC",
+        fullTitle: "酒店汇合 · 汝矣岛 IFC Mall 简餐",
+        oneLiner: "等伙伴6007到达 · 室内咖啡缓冲",
+        tag: "4人合体",
+        tagType: "olive",
+        transitDot: "dot-walk",
+        transitText: "从肯辛顿酒店步行约10分钟到达 IFC 商场(여의도 IFC몰)",
+        kr: "여의도 IFC몰",
+        img: "./assets/spot-06.jpg",
+        grad: "linear-gradient(135deg, #292524, #44403C)",
+        details: [
+          "提醒今日抵达伙伴同样乘 6007 大巴直达肯辛顿酒店门口。",
+          "IFC 商场元旦正常营业；现代百货元旦闭馆已调至 1月4日，13:30 出发去汉南洞。"
+        ],
+        warn: ""
+      },
+      {
+        startTime: "14:00",
+        timeRange: "14:00–18:00",
+        shortTitle: "汉南洞买手店街",
+        fullTitle: "汉南洞核心街区（旗舰店集群）",
+        oneLiner: "从高处往下逛买手店，累了进咖啡馆歇脚",
+        tag: "出片",
+        tagType: "olive",
+        transitDot: "dot-l5",
+        transitText: "IFC地下通道直连 汝矣岛站(여의도역) → 5号线(5호선)坐2站到 孔德站(공덕역) 换 6号线(6호선，往新内 신내 方向)坐5站 → 汉江镇站(한강진역) 3号口(3번 출구)，约25分",
+        kr: "한남동 카페거리",
+        img: "./assets/spot-07.jpg",
+        grad: "linear-gradient(135deg, #3F3F46, #4A5D4E)",
+        details: [
+          "从 IFC 地下通道直达汝矣岛站，坐 5 号线 2 站到孔德站，换 6 号线（往新内方向）5 站到汉江镇站 3 号口出，全程仅换乘 1 次，出来直接从高处往下逛最省腿。",
+          "必逛旗舰店：Mardi、Emis、Marithe、Rockfish、Nonfiction、Tamburins、Depound。",
+          "男生回血咖啡：Anthracite 汉南、Blue Bottle、Milestone Coffee；元旦优先逛大牌旗舰店并用 Naver Map 查营业。"
+        ],
+        warn: "汉南洞上下坡极多，务必穿好走的鞋，从汉江镇站3号口往下走！"
+      },
+      {
+        startTime: "18:30",
+        timeRange: "18:30–20:30",
+        shortTitle: "弘大烤肉 / 猪蹄",
+        fullTitle: "弘大晚餐 · 肉梦烤肉 / Myth猪蹄",
+        oneLiner: "4人聚餐点菜爽 · CatchTable查排队",
+        tag: "聚餐",
+        tagType: "neutral",
+        transitDot: "dot-l2",
+        transitText: "地铁 6号线(6호선，往鹰岩 응암 方向) 汉江镇站(한강진역) → 合井站(합정역) 换 2号线(2호선)坐1站 → 弘大入口站(홍대입구역) 9号口(9번 출구)，约25分",
+        kr: "홍대 육몽",
+        img: "https://images.unsplash.com/photo-1590301157890-4815ed356b33?auto=format&fit=crop&w=800&q=75",
+        grad: "linear-gradient(135deg, #450A0A, #7F1D1D)",
+        details: [
+          "推荐：肉梦烤肉（홍대 육몽）、Myth 猪蹄（미쓰족발）、申美京辣炒鸡排。",
+          "可提前用 CatchTable App 查看实时排队。"
+        ],
+        warn: ""
+      },
+      {
+        startTime: "21:00",
+        timeRange: "21:00–23:30",
+        shortTitle: "弘大氛围酒吧",
+        fullTitle: "弘大氛围酒吧 · 真神堂（Jinsindang）",
+        oneLiner: "暗黑东方美学 · 23:40前坐地铁回酒店",
+        tag: "微醺",
+        tagType: "olive",
+        transitDot: "dot-walk",
+        transitText: "弘大商圈内步行即到（返程：弘大入口站 홍대입구역 乘 2号线→堂山站 당산역 换 9号线→国会议事堂站 국회의사당역，23:40前进站）",
+        kr: "진심당 홍대점",
+        img: "./assets/spot-09.jpg",
+        grad: "linear-gradient(135deg, #18181B, #312E81)",
+        details: [
+          "主选真神堂（진심당）：东方神秘风鸡尾酒器皿绝美，极出片。",
+          "备选：Bitters（书架暗门 Speakeasy）/ Newall Jazz Lounge（现场爵士）。",
+          "回酒店坐地铁 2 号线在堂山站换 9 号线回酒店（约 25 分钟），注意 23:40 前进站赶末班车。"
+        ],
+        warn: ""
+      }
+    ]
+  },
+  3: {
+    people: "4人全天",
+    routeNodes: ["圣水洞", "水芹菜汤", "首尔林", "酒店炸鸡"],
+    tip: "周六正午排队狠，14:30错峰吃水芹菜汤；回酒店请前台代订炸鸡",
+    tipType: "calm",
+    spots: [
+      {
+        startTime: "10:30",
+        timeRange: "10:30–14:15",
+        shortTitle: "圣水洞旗舰店",
+        fullTitle: "圣水洞核心区（Dior / Tamburins / 潮牌）",
+        oneLiner: "连武场街暴走 · Onion废墟咖啡回血",
+        tag: "出片",
+        tagType: "olive",
+        transitDot: "dot-l2",
+        transitText: "地铁 9号线(9호선) 国会议事堂站(국회의사당역)坐1站 → 堂山站(당산역) 换 2号线(2호선) → 圣水站(성수역) 3·4号口(3·4번 출구)，约45分",
+        kr: "디올 성수",
+        img: "./assets/spot-10.jpg",
+        grad: "linear-gradient(135deg, #27272A, #4A5D4E)",
+        details: [
+          "核心动线：Dior圣水外墙 → Tamburins地下空间 → EQL / Musinsa Empty / Matin Kim / Stand Oil。",
+          "回血咖啡馆：Onion 圣水、大林仓库（工业废墟风，男女都好拍）。"
+        ],
+        warn: ""
+      },
+      {
+        startTime: "14:30",
+        timeRange: "14:30–16:00",
+        shortTitle: "陵洞水芹菜汤",
+        fullTitle: "陵洞水芹菜 · 牛肉汤",
+        oneLiner: "米其林必比登 · 错峰免排长队",
+        tag: "必吃",
+        tagType: "accent",
+        transitDot: "dot-walk",
+        transitText: "圣水站(성수역) 4号口(4번 출구) 附近步行约4分钟即到",
+        kr: "능동미나리 성수점",
+        img: "./assets/spot-11.jpg",
+        grad: "linear-gradient(135deg, #14532D, #166534)",
+        details: [
+          "必点：水芹菜韩牛清汤（미나리곰탕）、生牛肉拌饭（육회비빔밥）、韩牛煎饼。",
+          "路过时可先用店门口平板 / CatchTable 线下取号。"
+        ],
+        warn: ""
+      },
+      {
+        startTime: "16:30",
+        timeRange: "16:30–19:00",
+        shortTitle: "首尔林红砖巷",
+        fullTitle: "首尔林红砖小巷 & 小众买手店",
+        oneLiner: "Point of View 文具 · Amore 美妆",
+        tag: "逛拍",
+        tagType: "neutral",
+        transitDot: "dot-walk",
+        transitText: "向首尔林(서울숲)方向步行约10分钟",
+        kr: "포인트오브뷰 성수",
+        img: "./assets/spot-12.jpg",
+        grad: "linear-gradient(135deg, #431407, #7C2D12)",
+        details: [
+          "逛 Point of View 文具美学馆与 Amore 圣水体验馆，傍晚红砖路灯光超有氛围。",
+          "逛完顺路避开晚高峰回汝矣岛。"
+        ],
+        warn: ""
+      },
+      {
+        startTime: "20:00",
+        timeRange: "20:00 酒店",
+        shortTitle: "酒店点炸鸡外卖",
+        fullTitle: "回酒店点炸鸡外卖",
+        oneLiner: "前台代订 / Shuttle · 避开Baemin",
+        tag: "夜宵",
+        tagType: "olive",
+        transitDot: "dot-l9",
+        transitText: "地铁 2号线(2호선) 圣水站(성수역) → 堂山站(당산역) 换 9号线(9호선)坐1站 → 国会议事堂站(국회의사당역) 1号口(1번 출구)，约45分",
+        kr: "교촌치킨",
+        img: "https://images.unsplash.com/photo-1626082927389-6cd097cdc6a6?auto=format&fit=crop&w=800&q=75",
+        grad: "linear-gradient(135deg, #451A03, #92400E)",
+        details: [
+          "方案①（最稳）：用「工具」页韩语卡请肯辛顿前台代订桥村/BHC炸鸡。",
+          "方案②：用支持支付宝的 Shuttle Delivery App 下单。",
+          "方案③：地铁站旁炸鸡店直接打包带回。"
+        ],
+        warn: "韩国 Baemin / Coupang Eats 需本地手机号实名，游客无法直接下单！"
+      }
+    ]
+  },
+  4: {
+    people: "4人变美",
+    routeNodes: ["免税店", "脊骨汤", "明洞皮肤科", "参鸡汤"],
+    tip: "脊骨汤挪至中午吃！完美避开下午做完脸忌辣忌酒",
+    tipType: "calm",
+    spots: [
+      {
+        startTime: "10:00",
+        timeRange: "10:00–12:00",
+        shortTitle: "免税店+Olive Young",
+        fullTitle: "乐天/新世界免税店 + 最大 Olive Young",
+        oneLiner: "带护照原件 · 人工柜台当场退税",
+        tag: "退税",
+        tagType: "accent",
+        transitDot: "dot-l4",
+        transitText: "地铁 9号线(9호선) 国会议事堂站(국회의사당역) → 铜雀站(동작역) 换 4号线(4호선) → 会贤站(회현역，新世界免税) 或 明洞站(명동역，乐天/Olive Young)，约35分",
+        kr: "올리브영 명동 타운",
+        img: "./assets/spot-14.jpg",
+        grad: "linear-gradient(135deg, #1E293B, #0F766E)",
+        details: [
+          "乐天与新世界免税店相距 5 分钟；Olive Young 明洞旗舰店为两层最大门店。",
+          "满 15,000₩ 走人工柜台出示护照原件当场扣税（不要走自助机）。",
+          "买完大袋可先存地铁站储物柜，轻松去吃饭做脸。"
+        ],
+        warn: ""
+      },
+      {
+        startTime: "12:15",
+        timeRange: "12:15–13:35",
+        shortTitle: "元堂脊骨土豆汤",
+        fullTitle: "明洞午餐 · 元堂脊骨土豆汤",
+        oneLiner: "先吃热辣大锅 · 下午安心做脸",
+        tag: "顺路",
+        tagType: "olive",
+        transitDot: "dot-walk",
+        transitText: "明洞(명동)商圈内步行约5分钟",
+        kr: "원당감자탕 명동점",
+        img: "./assets/spot-15.jpg",
+        grad: "linear-gradient(135deg, #7C2D12, #9A3412)",
+        details: [
+          "推荐元堂脊骨土豆汤（원당감자탕）或明洞家土豆汤（명동집 감자탕）。"
+        ],
+        warn: ""
+      },
+      {
+        startTime: "14:00",
+        timeRange: "14:00–16:30",
+        shortTitle: "Forever 明洞店",
+        fullTitle: "Forever 皮肤科 · 明洞店（已约 14:00）",
+        oneLiner: "选无创项目 · 次日照常上妆拍照",
+        tag: "已约14:00",
+        tagType: "olive",
+        transitDot: "dot-walk",
+        transitText: "明洞(명동)商圈内步行约5分钟",
+        kr: "포에버의원 명동점",
+        img: "./assets/spot-16.jpg",
+        grad: "linear-gradient(135deg, #334155, #475569)",
+        details: [
+          "已预约 Forever 明洞店（포에버의원 명동점）14:00，建议 13:50 前到店登记。",
+          "优先选 LDM水滴提升、超微小气泡、光电紧致（慎选强破皮微针）。",
+          "结账记得索要 Tax Refund 退税单。"
+        ],
+        warn: "已约 14:00 请勿迟到，务必携带护照原件办理退税！"
+      },
+      {
+        startTime: "18:30",
+        timeRange: "18:30–20:00",
+        shortTitle: "术后参鸡汤/雪浓汤",
+        fullTitle: "术后清淡晚餐（百济参鸡汤 / 雪浓汤）",
+        oneLiner: "做完脸忌辣忌酒 · 暖胃清淡收尾",
+        tag: "清淡",
+        tagType: "neutral",
+        transitDot: "dot-walk",
+        transitText: "明洞商圈内步行即到（返程：明洞站 명동역 乘 4号线→铜雀站 동작역 换 9号线→国会议事堂站 국회의사당역）",
+        kr: "백제삼계탕",
+        img: "./assets/spot-17.jpg",
+        grad: "linear-gradient(135deg, #3F3F46, #52525B)",
+        details: [
+          "推荐百济参鸡汤（백제삼계탕）或神仙雪浓汤（신선설농탕），不刺激皮肤恢复。"
+        ],
+        warn: ""
+      }
+    ]
+  },
+  5: {
+    people: "4人收官",
+    routeNodes: ["退房寄包", "现代百货", "取行李", "6007→机场"],
+    tip: "现代百货 10:30 开门准点冲，12:50 回酒店取行李，13:30 准时坐 6007 去机场",
+    tipType: "warn",
+    spots: [
+      {
+        startTime: "10:30",
+        timeRange: "10:30–12:45",
+        shortTitle: "汝矣岛现代百货",
+        fullTitle: "汝矣岛现代百货（The Hyundai Seoul）",
+        oneLiner: "10:30最早开门直冲 · 5F穹顶拍照+B2/B1",
+        tag: "出片",
+        tagType: "olive",
+        transitDot: "dot-l9",
+        transitText: "09:50退房寄行李 → 9号线(9호선) 国会议事堂站(국회의사당역)坐1站 → 汝矣岛站(여의도역) 3号口(3번 출구，地下连廊直通现代百货)，或步行约15分",
+        kr: "더현대 서울",
+        img: "./assets/spot-18.jpg",
+        grad: "linear-gradient(135deg, #1E3A8A, #1D4ED8)",
+        details: [
+          "周一最早 10:30 开门（百货与 B1 美食街均 10:30 营业），准点进场直冲 5F Sounds Forest 玻璃穹顶拍 4 人合影。",
+          "紧接着逛 B2 潮牌层补货，并在 B1 Tasty Seoul 解决午餐，12:45 准时动身回酒店取行李。"
+        ],
+        warn: ""
+      },
+      {
+        startTime: "13:30",
+        timeRange: "13:30–20:05",
+        shortTitle: "6007→仁川返程",
+        fullTitle: "仁川国际机场退税、提货 & 返程",
+        oneLiner: "13:30出发 · 约14:45到机场从容退税提货",
+        tag: "死线",
+        tagType: "accent",
+        transitDot: "dot-bus",
+        transitText: "12:50回酒店取行李 → 肯辛顿酒店门口(켄싱턴호텔 여의도) 13:30 准时乘 6007路机场大巴(공항버스 6007번) 直达仁川机场(인천공항)，约75分",
+        kr: "인천국제공항",
+        img: "./assets/spot-19.jpg",
+        grad: "linear-gradient(135deg, #0F172A, #334155)",
+        details: [
+          "20:05 起飞 → 21:20 抵长春；随身带护照原件、免税提货单、退税单。",
+          "流程：先自助退税机扫码 → 托运安检 → 禁区内领退税款 & 提免税货。"
+        ],
+        warn: "13:30 准时在酒店门口坐上 6007 大巴，提早到机场从容办退税与免税提货！"
+      }
+    ]
+  }
+};
+
+const DEADLINES = [
+  {
+    date: "01.01",
+    title: "现代百货元旦闭馆",
+    action: "已挪至 1.4 周一上午逛，1.1 改去汉南洞+弘大"
+  },
+  {
+    date: "12.31",
+    title: "广藏市场 21:30 关门",
+    action: "15:45理发 → 18:00先吃饭 → 再逛东大门nyunyu"
+  },
+  {
+    date: "01.04",
+    title: "13:30 准时上 6007",
+    action: "10:30冲现代百货 → 12:50取行李 → 13:30出发去机场"
+  }
+];
+
+const PITFALLS = [
+  {
+    id: 1,
+    level: "致命",
+    levelCls: "lv-red",
+    title: "1月1日汝矣岛现代百货闭馆",
+    summary: "已挪至 1.4 周一上午逛",
+    detail: "韩国现代/乐天/新世界百货 1月1日法定闭馆。已将现代百货调至 1月4日周一 10:30 开门直冲；1月1日 4人汇合改去 IFC Mall 缓冲 + 汉南洞逛拍 + 弘大晚餐微醺。"
+  },
+  {
+    id: 2,
+    level: "高危",
+    levelCls: "lv-red",
+    title: "31日理发超时错过广藏市场",
+    summary: "提前约好15:45剪吹 → 先吃饭再逛街",
+    detail: "12:15 落地到酒店已近 15:00，若理发做烫染极易超时导致广藏市场生牛肉 21:30 关门或售罄。理发务必提前约好 15:45 只做剪吹（1h），18:00 先吃广藏市场，再去通宵营业的东大门 nyunyu。"
+  },
+  {
+    id: 3,
+    level: "高危",
+    levelCls: "lv-red",
+    title: "跨年 0 点散场交通熔断",
+    summary: "DDP 01:30 前进地铁，别等打车",
+    detail: "跨年夜中心区封路且零下极寒街头根本打不到车。东大门 DDP 散场走 2/4/5号线疏散最快，地铁延长运营至约凌晨 2 点，务必在 01:30 前进站回汝矣岛。"
+  },
+  {
+    id: 4,
+    level: "中危",
+    levelCls: "lv-amber",
+    title: "3日做完皮肤科吃辣脊骨汤泛红",
+    summary: "脊骨汤改中午吃，晚上吃参鸡汤",
+    detail: "已把元堂脊骨土豆汤调到 1月3日中午吃，下午去明洞周日营业的审美皮肤科做无创项目，晚上改吃清淡暖胃的百济参鸡汤或神仙雪浓汤。"
+  },
+  {
+    id: 5,
+    level: "中危",
+    levelCls: "lv-amber",
+    title: "韩国外卖 App 游客无法实名下单",
+    summary: "请酒店前台代订或用 Shuttle",
+    detail: "Baemin / Coupang Eats 需要韩国本地手机号与外国人登陆证，游客 99% 下不了单。2日晚直接请肯辛顿酒店前台电话代订桥村/BHC 炸鸡，或用支持支付宝的 Shuttle Delivery。"
+  },
+  {
+    id: 6,
+    level: "中危",
+    levelCls: "lv-amber",
+    title: "4日退房与回程机场退税卡点",
+    summary: "12:50取行李，13:30准时上 6007大巴",
+    detail: "已按 13:30 从酒店出发去机场安排（约 14:45 抵达，退税与免税提货极从容）。09:50 先退房寄行李，赶 10:30 现代百货开门逛到 12:45，12:50 回酒店拿行李，13:30 门口准时坐 6007 大巴。"
+  }
+];
+
+const RULES = [
+  { icon: "🗺️", title: "Naver Map", desc: "放弃Google，直接复制韩文搜" },
+  { icon: "🚕", title: "3km内可打车", desc: "超过3km优先地铁，短途4人打车才划算" },
+  { icon: "🛂", title: "护照原件", desc: "Olive Young 满1.5万韩元当场退税" }
+];
+
+const PHRASES = [
+  { icon: "💸", shortLabel: "办退税", cn: "请帮我办退税（结账前）", kr: "텍스 리펀 해주세요.", sub: "Tax Refund Please" },
+  { icon: "🌶️", shortLabel: "不放辣", cn: "请不要放辣 / 少辣", kr: "맵지 않게 해주세요.", sub: "Not spicy please" },
+  { icon: "🍗", shortLabel: "订炸鸡", cn: "请帮我订炸鸡送到房间", kr: "치킨 배달 주문 도와주실 수 있나요?", sub: "BHC / 교촌치킨" },
+  { icon: "🏨", shortLabel: "回酒店", cn: "请送我去汝矣岛肯辛顿酒店", kr: "여의도 켄싱턴 호텔로 가주세요.", sub: "서울 영등포구 국회대로76길 16" }
+];
+
+const CHECKLIST = [
+  "护照原件（每天随身带，退税/免税必用）",
+  "下载 Naver Map + Papago + Uber",
+  "韩国流量卡 / eSIM",
+  "少量韩元现金（充 T-money 卡 + 广藏市场）",
+  "韩标圆孔转换插头（4人带2个+插排）",
+  "暖贴（핫팩）+ 防风手套耳罩",
+  "提前预约：12.31 15:45 明洞 JUNO Hair 理发",
+  "确认预约：01.03 14:00 Forever 明洞店（带护照原件）"
+];
+
+module.exports = {
+  HOTEL_INFO,
+  DAY_TABS,
+  DAYS_DATA,
+  DEADLINES,
+  PITFALLS,
+  RULES,
+  PHRASES,
+  CHECKLIST
+};
+
+      return module.exports;
+    })();
+
+    (function () {
+      const { HOTEL_INFO, DAY_TABS, DAYS_DATA, DEADLINES, PITFALLS, RULES, PHRASES, CHECKLIST } = GUIDE_DATA;
+      const RATE = 190;
+      const STORAGE_KEY = "seoul_v5_check";
+
+      let currentTab = "itinerary";
+      let currentDay = 1;
+      let activeSpot = null;
+      let modalText = "";
+      let toastTimer = null;
+      const pitfallOpenState = PITFALLS.map(() => false);
+      let checkedMap = {};
+      try {
+        checkedMap = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}") || {};
+      } catch (e) {
+        checkedMap = {};
+      }
+
+      function esc(str) {
+        return String(str == null ? "" : str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function showToast(msg, duration) {
+        const el = document.getElementById("wx-toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          el.classList.remove("show");
+        }, duration || 1600);
+      }
+
+      function copyText(text, customMsg) {
+        const done = () => showToast(customMsg || ("已复制：" + text), customMsg ? 2000 : 1600);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+        } else {
+          fallbackCopy(text, done);
+        }
+      }
+
+      function fallbackCopy(text, done) {
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.top = "-9999px";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+          done();
+        } catch (e) {
+          showToast("请长按文字手动复制");
+        }
+      }
+
+      /* -------- Tab Switching -------- */
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const tab = btn.dataset.tab;
+          if (tab === currentTab) return;
+          currentTab = tab;
+          document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
+          document.querySelectorAll(".tab-page").forEach((p) => p.classList.toggle("active", p.id === "page-" + tab));
+          window.scrollTo(0, 0);
+        });
+      });
+
+      /* -------- Itinerary Page -------- */
+      function renderDayTabs() {
+        const wrap = document.getElementById("day-tabs");
+        wrap.innerHTML = DAY_TABS.map((t) => `
+          <div class="day-pill clickable press-fade ${currentDay === t.day ? "active" : ""}" data-day="${t.day}">
+            <div class="dp-d">${esc(t.date)}</div>
+            <div class="dp-w">${esc(t.tag)}</div>
+          </div>
+        `).join("");
+        wrap.querySelectorAll(".day-pill").forEach((el) => {
+          el.addEventListener("click", () => {
+            const day = Number(el.dataset.day);
+            if (day !== currentDay) {
+              currentDay = day;
+              renderDay();
+            }
+          });
+        });
+      }
+
+      function renderDay() {
+        renderDayTabs();
+        const data = DAYS_DATA[currentDay];
+        const routeNodesHtml = data.routeNodes.map((n, i) => `
+          <span class="r-node">${esc(n)}</span>${i < data.routeNodes.length - 1 ? '<span class="r-sep">›</span>' : ""}
+        `).join("");
+
+        document.getElementById("route-card").innerHTML = `
+          <div class="route-top">
+            <div class="route-chain">${routeNodesHtml}</div>
+            <span class="people-pill">${esc(data.people)}</span>
+          </div>
+          <div class="route-tip ${data.tipType === "warn" ? "tip-warn" : "tip-calm"}">${esc(data.tip)}</div>
+        `;
+
+        const tl = document.getElementById("timeline-list");
+        tl.innerHTML = data.spots.map((item, idx) => `
+          <div class="transit-row ${idx === 0 ? "is-first" : ""}">
+            <div class="transit-rail">
+              <div class="line-dot ${esc(item.transitDot)}"></div>
+            </div>
+            <span class="transit-txt">${esc(item.transitText)}</span>
+          </div>
+          <div class="spot-row-card clickable press-card" data-idx="${idx}">
+            <div class="spot-left">
+              <div class="spot-time">${esc(item.startTime)}</div>
+            </div>
+            <div class="spot-mid">
+              <div class="spot-title">${esc(item.shortTitle)}</div>
+              <div class="spot-one">${esc(item.oneLiner)}</div>
+              <div class="spot-meta">
+                <span class="spot-tag tag-${esc(item.tagType)}">${esc(item.tag)}</span>
+                <span class="spot-hint">详情与导航 ›</span>
+              </div>
+            </div>
+            <div class="spot-thumb" style="background: ${esc(item.grad)};">
+              <img class="spot-thumb-img" src="${esc(item.img)}" alt="${esc(item.shortTitle)}" loading="lazy" onerror="this.style.display='none'" />
+            </div>
+          </div>
+        `).join("");
+
+        tl.querySelectorAll(".spot-row-card").forEach((card) => {
+          card.addEventListener("click", () => {
+            const idx = Number(card.dataset.idx);
+            openSpotSheet(data.spots[idx]);
+          });
+        });
+      }
+
+      function openSpotSheet(spot) {
+        activeSpot = spot;
+        const container = document.getElementById("spot-sheet-content");
+        const detailsHtml = spot.details.map((d) => `
+          <div class="sheet-li">
+            <span class="li-bullet">•</span>
+            <span class="li-text">${esc(d)}</span>
+          </div>
+        `).join("");
+
+        container.innerHTML = `
+          <div class="sheet-banner" style="background: ${esc(spot.grad)};">
+            <img class="sheet-banner-img" src="${esc(spot.img)}" alt="${esc(spot.shortTitle)}" onerror="this.style.display='none'" />
+            <div class="sheet-banner-overlay">
+              <span class="sheet-time-badge">${esc(spot.timeRange)}</span>
+              <div class="sheet-title">${esc(spot.fullTitle)}</div>
+              <div class="sheet-kr">${esc(spot.kr)}</div>
+            </div>
+          </div>
+          <div class="sheet-actions">
+            <div class="btn-primary clickable press-fade" id="btn-copy-naver">📍 复制搜 Naver</div>
+            <div class="btn-secondary clickable press-fade" id="btn-spot-taxi">🚕 给司机看</div>
+          </div>
+          <div class="sheet-transit-card">
+            <div class="st-label">🚇 怎么去（中韩站点对照）</div>
+            <div class="st-body">
+              <div class="line-dot st-dot ${esc(spot.transitDot)}"></div>
+              <span class="st-text">${esc(spot.transitText)}</span>
+            </div>
+          </div>
+          <div class="sheet-details">${detailsHtml}</div>
+          ${spot.warn ? `<div class="sheet-warn">⚠️ ${esc(spot.warn)}</div>` : ""}
+        `;
+
+        container.scrollTop = 0;
+        document.getElementById("btn-copy-naver").addEventListener("click", () => {
+          copyText(spot.kr, "已复制，打开Naver Map粘贴");
+        });
+        document.getElementById("btn-spot-taxi").addEventListener("click", () => {
+          openModal(`请送我去：${spot.shortTitle}`, `${spot.kr}로 가주세요`, spot.fullTitle);
+        });
+        document.getElementById("spot-sheet-mask").classList.add("open");
+      }
+
+      function closeSpotSheet() {
+        document.getElementById("spot-sheet-mask").classList.remove("open");
+        activeSpot = null;
+      }
+
+      function openHotelSheet() {
+        const container = document.getElementById("hotel-sheet-content");
+        container.innerHTML = `
+          <div class="hotel-sheet-head">
+            <div class="hs-title">🏨 ${esc(HOTEL_INFO.name)}</div>
+            <div class="hs-kr">${esc(HOTEL_INFO.krName)} · ${esc(HOTEL_INFO.address)}</div>
+          </div>
+          <div class="hs-meta">
+            <div class="hs-row"><span class="hs-k">航班</span><span class="hs-v">${esc(HOTEL_INFO.flights)}</span></div>
+            <div class="hs-row"><span class="hs-k">交通</span><span class="hs-v">${esc(HOTEL_INFO.transit)}</span></div>
+          </div>
+          <div class="sheet-actions">
+            <div class="btn-primary clickable press-fade" id="btn-hotel-taxi">🚕 给司机看</div>
+            <div class="btn-secondary clickable press-fade" id="btn-hotel-copy">📋 复制韩文名</div>
+          </div>
+        `;
+        document.getElementById("btn-hotel-taxi").addEventListener("click", () => {
+          closeHotelSheet();
+          openModal(`请送我去${HOTEL_INFO.name}`, HOTEL_INFO.taxiPhrase, HOTEL_INFO.address);
+        });
+        document.getElementById("btn-hotel-copy").addEventListener("click", () => {
+          copyText(HOTEL_INFO.krName);
+        });
+        document.getElementById("hotel-sheet-mask").classList.add("open");
+      }
+
+      function closeHotelSheet() {
+        document.getElementById("hotel-sheet-mask").classList.remove("open");
+      }
+
+      document.getElementById("btn-open-hotel").addEventListener("click", openHotelSheet);
+      document.getElementById("spot-sheet-mask").addEventListener("click", (e) => {
+        if (e.target.id === "spot-sheet-mask") closeSpotSheet();
+      });
+      document.getElementById("hotel-sheet-mask").addEventListener("click", (e) => {
+        if (e.target.id === "hotel-sheet-mask") closeHotelSheet();
+      });
+
+      /* -------- Fullscreen Korean Modal -------- */
+      function openModal(cn, kr, sub) {
+        modalText = kr;
+        document.getElementById("modal-cn").textContent = cn;
+        document.getElementById("modal-kr").textContent = kr;
+        document.getElementById("modal-sub").textContent = sub;
+        document.getElementById("modal-mask").classList.add("open");
+      }
+
+      function closeModal() {
+        document.getElementById("modal-mask").classList.remove("open");
+      }
+
+      document.getElementById("modal-copy-btn").addEventListener("click", () => copyText(modalText));
+      document.getElementById("modal-close-btn").addEventListener("click", closeModal);
+      document.getElementById("modal-mask").addEventListener("click", (e) => {
+        if (e.target.id === "modal-mask") closeModal();
+      });
+
+      /* -------- Pitfalls Page -------- */
+      function renderPitfalls() {
+        document.getElementById("deadlines-list").innerHTML = DEADLINES.map((d) => `
+          <div class="deadline-card">
+            <div class="dl-date">${esc(d.date)}</div>
+            <div class="dl-body">
+              <div class="dl-title">${esc(d.title)}</div>
+              <div class="dl-action">${esc(d.action)}</div>
+            </div>
+          </div>
+        `).join("");
+
+        const listEl = document.getElementById("pitfalls-list");
+        listEl.innerHTML = PITFALLS.map((p, idx) => `
+          <div class="acc-item clickable press-fade" data-idx="${idx}">
+            <div class="acc-head">
+              <div class="acc-left">
+                <div class="lv-dot ${esc(p.levelCls)}"></div>
+                <span class="acc-title">${esc(p.title)}</span>
+              </div>
+              <span class="acc-arrow ${pitfallOpenState[idx] ? "open" : ""}">›</span>
+            </div>
+            ${pitfallOpenState[idx] ? `
+              <div class="acc-body">
+                <div class="acc-summary">✅ ${esc(p.summary)}</div>
+                <div class="acc-detail">${esc(p.detail)}</div>
+              </div>
+            ` : ""}
+          </div>
+        `).join("");
+
+        listEl.querySelectorAll(".acc-item").forEach((el) => {
+          el.addEventListener("click", () => {
+            const idx = Number(el.dataset.idx);
+            pitfallOpenState[idx] = !pitfallOpenState[idx];
+            renderPitfalls();
+          });
+        });
+
+        document.getElementById("rules-grid").innerHTML = RULES.map((r) => `
+          <div class="rule-card">
+            <div class="rule-icon">${esc(r.icon)}</div>
+            <div class="rule-title">${esc(r.title)}</div>
+            <div class="rule-desc">${esc(r.desc)}</div>
+          </div>
+        `).join("");
+      }
+
+      /* -------- Tools Page -------- */
+      function renderPhrases() {
+        const grid = document.getElementById("phrase-grid");
+        grid.innerHTML = PHRASES.map((p, idx) => `
+          <div class="phrase-tile clickable press-card" data-idx="${idx}">
+            <div class="pt-top">
+              <span class="pt-icon">${esc(p.icon)}</span>
+              <span class="pt-label">${esc(p.shortLabel)}</span>
+            </div>
+            <div class="pt-kr">${esc(p.kr)}</div>
+          </div>
+        `).join("");
+        grid.querySelectorAll(".phrase-tile").forEach((el) => {
+          el.addEventListener("click", () => {
+            const p = PHRASES[Number(el.dataset.idx)];
+            openModal(p.cn, p.kr, p.sub);
+          });
+        });
+      }
+
+      const inputKrw = document.getElementById("input-krw");
+      const inputCny = document.getElementById("input-cny");
+
+      inputKrw.addEventListener("input", () => {
+        const val = parseFloat(inputKrw.value);
+        inputCny.value = isNaN(val) ? "" : (val / RATE).toFixed(1);
+      });
+
+      inputCny.addEventListener("input", () => {
+        const val = parseFloat(inputCny.value);
+        inputKrw.value = isNaN(val) ? "" : String(Math.round(val * RATE));
+      });
+
+      document.querySelectorAll(".chip-btn").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          const val = parseFloat(chip.dataset.val);
+          inputKrw.value = String(val);
+          inputCny.value = (val / RATE).toFixed(1);
+        });
+      });
+
+      function renderChecklist() {
+        const card = document.getElementById("checklist-card");
+        const count = CHECKLIST.filter((_, i) => !!checkedMap[i]).length;
+        document.getElementById("checklist-progress").textContent = `${count} / ${CHECKLIST.length}`;
+
+        card.innerHTML = CHECKLIST.map((text, idx) => {
+          const on = !!checkedMap[idx];
+          return `
+            <div class="check-item clickable press-fade ${on ? "checked" : ""}" data-idx="${idx}">
+              <div class="check-box ${on ? "on" : ""}">${on ? "✓" : ""}</div>
+              <span class="check-txt">${esc(text)}</span>
+            </div>
+          `;
+        }).join("");
+
+        card.querySelectorAll(".check-item").forEach((item) => {
+          item.addEventListener("click", () => {
+            const idx = item.dataset.idx;
+            if (checkedMap[idx]) {
+              delete checkedMap[idx];
+            } else {
+              checkedMap[idx] = true;
+            }
+            try {
+              localStorage.setItem(STORAGE_KEY, JSON.stringify(checkedMap));
+            } catch (e) {}
+            renderChecklist();
+          });
+        });
+      }
+
+      /* -------- Init -------- */
+      renderDay();
+      renderPitfalls();
+      renderPhrases();
+      renderChecklist();
+    })();
+  </script>
+
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
