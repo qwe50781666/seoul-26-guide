@@ -237,7 +237,6 @@
 }
 
 
-    /* Override body/app-shell layout for mobile web shell */
     body {
       background-color: #EAE7E0;
       padding-bottom: 0;
@@ -264,7 +263,6 @@
       }
     }
 
-    /* Clickable press states matching hover-class */
     .clickable {
       cursor: pointer;
       user-select: none;
@@ -1125,7 +1123,171 @@
 }
 
 
-    /* Web-specific adjustments for subpage nav bars, bottom tab bar, sheets & modals */
+    /* === 中韩实时翻译卡片 === */
+    .tr-card {
+      padding: calc(24 * var(--rpx)) calc(26 * var(--rpx));
+    }
+
+    .tr-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: calc(16 * var(--rpx));
+    }
+
+    .tr-dir-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: calc(10 * var(--rpx));
+      background: var(--subtle);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: calc(10 * var(--rpx)) calc(22 * var(--rpx));
+      font-size: calc(24 * var(--rpx));
+      font-weight: 700;
+    }
+
+    .tr-dir-swap {
+      color: var(--olive);
+      font-weight: 800;
+    }
+
+    .tr-clear-btn {
+      font-size: calc(22 * var(--rpx));
+      color: var(--muted);
+      font-weight: 600;
+      padding: calc(6 * var(--rpx)) calc(10 * var(--rpx));
+      display: none;
+    }
+    .tr-clear-btn.show {
+      display: inline-block;
+    }
+
+    .tr-input-wrap {
+      background: var(--bg);
+      border: max(0.5px, calc(1 * var(--rpx))) solid var(--line);
+      border-radius: calc(20 * var(--rpx));
+      padding: calc(18 * var(--rpx)) calc(22 * var(--rpx));
+    }
+
+    .tr-textarea {
+      width: 100%;
+      border: none;
+      outline: none;
+      resize: none;
+      background: transparent;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: calc(28 * var(--rpx));
+      font-weight: 600;
+      line-height: 1.5;
+      padding: 0;
+      min-height: calc(88 * var(--rpx));
+    }
+    .tr-textarea::placeholder {
+      color: var(--faint);
+      font-weight: 500;
+      font-size: calc(25 * var(--rpx));
+    }
+
+    .tr-actions {
+      display: flex;
+      gap: calc(14 * var(--rpx));
+      margin-top: calc(16 * var(--rpx));
+    }
+
+    .tr-mic-btn {
+      flex: 1.25;
+      background: var(--olive-soft);
+      color: var(--olive);
+      border: max(0.5px, calc(1 * var(--rpx))) solid rgba(63, 90, 69, 0.18);
+      border-radius: calc(20 * var(--rpx));
+      padding: calc(20 * var(--rpx)) calc(14 * var(--rpx));
+      font-size: calc(25 * var(--rpx));
+      font-weight: 700;
+      text-align: center;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    @keyframes micPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.65; }
+    }
+    .tr-mic-btn.recording {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: rgba(194, 86, 47, 0.35);
+      animation: micPulse 1.2s ease-in-out infinite;
+    }
+
+    .tr-go-btn {
+      flex: 0.75;
+      background: var(--ink);
+      color: #FFFFFF;
+      border-radius: calc(20 * var(--rpx));
+      padding: calc(20 * var(--rpx)) calc(14 * var(--rpx));
+      font-size: calc(25 * var(--rpx));
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .tr-chips {
+      margin-top: calc(16 * var(--rpx));
+    }
+
+    .tr-result {
+      display: none;
+      margin-top: calc(20 * var(--rpx));
+      background: var(--bg);
+      border-radius: calc(20 * var(--rpx));
+      padding: calc(22 * var(--rpx));
+      border: max(0.5px, calc(1 * var(--rpx))) solid var(--line);
+    }
+    .tr-result.show {
+      display: block;
+    }
+
+    .tr-out {
+      font-size: calc(34 * var(--rpx));
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.4;
+      word-break: keep-all;
+    }
+
+    .tr-rom {
+      font-size: calc(22 * var(--rpx));
+      color: var(--olive);
+      font-weight: 600;
+      margin-top: calc(8 * var(--rpx));
+      line-height: 1.45;
+    }
+
+    .tr-status {
+      font-size: calc(20 * var(--rpx));
+      color: var(--faint);
+      margin-top: calc(6 * var(--rpx));
+    }
+
+    .tr-res-actions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: calc(12 * var(--rpx));
+      margin-top: calc(18 * var(--rpx));
+    }
+
+    .tr-res-btn {
+      background: var(--surface);
+      border: max(0.5px, calc(1 * var(--rpx))) solid var(--line);
+      border-radius: calc(18 * var(--rpx));
+      padding: calc(14 * var(--rpx)) calc(8 * var(--rpx));
+      text-align: center;
+      font-size: calc(22 * var(--rpx));
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    /* === Subpage nav, bottom tab bar, sheets & modals === */
     .subpage-nav {
       background: var(--bg);
       text-align: center;
@@ -1196,7 +1358,6 @@
       stroke-width: 2.2;
     }
 
-    /* Constrain overlays to 430px shell on desktop */
     .sheet-mask {
       display: none;
       align-items: center;
@@ -1223,7 +1384,6 @@
       max-width: calc(430px - 80 * var(--rpx));
     }
 
-    /* Input reset for browser parity */
     .conv-input {
       outline: none;
       box-sizing: border-box;
@@ -1237,7 +1397,6 @@
       font-size: calc(26 * var(--rpx));
     }
 
-    /* Toast matching wx.showToast */
     .wx-toast {
       position: fixed;
       left: 50%;
@@ -1288,13 +1447,13 @@
     <div id="page-pitfalls" class="tab-page">
       <div class="subpage-nav">避坑</div>
       <div class="pad-body">
-        <div class="section-label">3 条红灯死线</div>
+        <div class="section-label">3 条现场红灯死线</div>
         <div id="deadlines-list"></div>
 
-        <div class="section-label">更多避坑（点击展开）</div>
+        <div class="section-label">到地儿防翻车提醒（点击展开）</div>
         <div class="card acc-card" id="pitfalls-list"></div>
 
-        <div class="section-label">4 人隐形铁律</div>
+        <div class="section-label">现场铁律</div>
         <div class="rules-grid" id="rules-grid"></div>
       </div>
     </div>
@@ -1303,6 +1462,45 @@
     <div id="page-tools" class="tab-page">
       <div class="subpage-nav">工具</div>
       <div class="pad-body">
+        <div class="section-label">中韩实时翻译（语音 · 文字）</div>
+        <div class="card tr-card">
+          <div class="tr-head">
+            <div class="tr-dir-btn clickable press-fade" id="tr-dir-btn">
+              <span id="tr-dir-label">中文 → 韩语</span>
+              <span class="tr-dir-swap">⇄</span>
+            </div>
+            <span class="tr-clear-btn clickable press-fade" id="tr-clear-btn">清空</span>
+          </div>
+
+          <div class="tr-input-wrap">
+            <textarea id="tr-input" class="tr-textarea" rows="2" placeholder="输入中文，或点下方语音直接说…"></textarea>
+          </div>
+
+          <div class="tr-actions">
+            <div class="tr-mic-btn clickable press-fade" id="tr-mic-btn">🎙️ 语音说中文</div>
+            <div class="tr-go-btn clickable press-fade" id="tr-go-btn">翻译</div>
+          </div>
+
+          <div class="quick-chips tr-chips" id="tr-chips">
+            <div class="chip-btn clickable press-fade" data-zh="可刷支付宝吗">可刷支付宝吗</div>
+            <div class="chip-btn clickable press-fade" data-zh="有中文菜单吗">有中文菜单吗</div>
+            <div class="chip-btn clickable press-fade" data-zh="请帮我打包">请帮我打包</div>
+            <div class="chip-btn clickable press-fade" data-zh="洗手间在哪">洗手间在哪</div>
+            <div class="chip-btn clickable press-fade" data-zh="不要放香菜/葱">不要放香菜/葱</div>
+          </div>
+
+          <div class="tr-result" id="tr-result">
+            <div class="tr-out" id="tr-out"></div>
+            <div class="tr-rom" id="tr-rom"></div>
+            <div class="tr-status" id="tr-status"></div>
+            <div class="tr-res-actions">
+              <div class="tr-res-btn clickable press-fade" id="tr-speak-btn">🔊 朗读</div>
+              <div class="tr-res-btn clickable press-fade" id="tr-modal-btn">🖥️ 放大展示</div>
+              <div class="tr-res-btn clickable press-fade" id="tr-copy-btn">📋 复制</div>
+            </div>
+          </div>
+        </div>
+
         <div class="section-label">韩语亮屏急救卡（点击放大给对方看）</div>
         <div class="phrase-grid" id="phrase-grid"></div>
 
@@ -1313,7 +1511,7 @@
             <span class="conv-arrow">⇄</span>
             <input class="conv-input" id="input-cny" type="text" inputmode="decimal" placeholder="人民币 ¥" />
           </div>
-          <div class="quick-chips">
+          <div class="quick-chips" id="rate-chips">
             <div class="chip-btn clickable press-fade" data-val="15000">1.5万退税</div>
             <div class="chip-btn clickable press-fade" data-val="30000">3万</div>
             <div class="chip-btn clickable press-fade" data-val="50000">5万</div>
@@ -1511,46 +1709,46 @@ const DAYS_DATA = {
   },
   2: {
     people: "4人合体",
-    routeNodes: ["IFC汇合", "汉南洞", "弘大烤肉", "真神堂酒吧"],
-    tip: "现代百货元旦闭馆（已调到1月4日），今天先逛汉南洞再去弘大",
-    tipType: "warn",
+    routeNodes: ["酒店10:00", "汉南洞早咖", "汉南洞逛吃", "弘大烤肉", "真神堂酒吧"],
+    tip: "10:00从酒店直奔汉南洞，先喝早咖等11点开店；从汉江镇3号口往下逛，傍晚去弘大",
+    tipType: "calm",
     spots: [
       {
-        startTime: "上午",
-        timeRange: "上午–13:30",
-        shortTitle: "酒店汇合 · IFC",
-        fullTitle: "酒店汇合 · 汝矣岛 IFC Mall 简餐",
-        oneLiner: "等伙伴6007到达 · 室内咖啡缓冲",
-        tag: "4人合体",
+        startTime: "10:00",
+        timeRange: "10:00–12:00",
+        shortTitle: "汉南洞早咖 · Brunch",
+        fullTitle: "汉南洞早咖暖身（Blue Bottle / Anthracite）",
+        oneLiner: "10点直奔汉南洞 · 先喝早咖等11点开店",
+        tag: "早咖",
         tagType: "olive",
-        transitDot: "dot-walk",
-        transitText: "从肯辛顿酒店步行约10分钟到达 IFC 商场(여의도 IFC몰)",
-        kr: "여의도 IFC몰",
+        transitDot: "dot-l9",
+        transitText: "地铁：肯辛顿酒店步行5分 → 9号线(9호선) 国会议事堂站(국회의사당역) 1站到 汝矣岛站(여의도역) 换 5号线(5호선) 2站到 孔德站(공덕역) 换 6号线(6호선，往新内 신내 方向) 5站 → 汉江镇站(한강진역) 3号口(3번 출구)，约35分（也可酒店门口直接打车约20–25分，元旦不堵车）",
+        kr: "블루보틀 한남 카페",
         img: "./assets/spot-06.jpg",
         grad: "linear-gradient(135deg, #292524, #44403C)",
         details: [
-          "提醒今日抵达伙伴同样乘 6007 大巴直达肯辛顿酒店门口。",
-          "IFC 商场元旦正常营业；现代百货元旦闭馆已调至 1月4日，13:30 出发去汉南洞。"
+          "10:00 从肯辛顿酒店直接出发，约 10:35 抵达汉南洞，无需去 IFC。",
+          "汉南洞买手店大多 11:00–12:00 才开门，先在 Blue Bottle 汉南 / Anthracite 汉南 / Milestone Coffee 吃早午餐暖身，等店铺全开再开逛。"
         ],
         warn: ""
       },
       {
-        startTime: "14:00",
-        timeRange: "14:00–18:00",
-        shortTitle: "汉南洞买手店街",
-        fullTitle: "汉南洞核心街区（旗舰店集群）",
-        oneLiner: "从高处往下逛买手店，累了进咖啡馆歇脚",
+        startTime: "12:00",
+        timeRange: "12:00–17:30",
+        shortTitle: "汉南洞买手店 & 午餐",
+        fullTitle: "汉南洞旗舰店集群逛拍 & 午餐",
+        oneLiner: "从高处一路往下逛 · 买手店+午餐+咖啡",
         tag: "出片",
         tagType: "olive",
-        transitDot: "dot-l5",
-        transitText: "IFC地下通道直连 汝矣岛站(여의도역) → 5号线(5호선)坐2站到 孔德站(공덕역) 换 6号线(6호선，往新内 신내 方向)坐5站 → 汉江镇站(한강진역) 3号口(3번 출구)，约25分",
+        transitDot: "dot-walk",
+        transitText: "汉江镇站(한강진역) 3号口(3번 출구) 出发，沿汉南洞核心街区由高往低步行逛拍",
         kr: "한남동 카페거리",
         img: "./assets/spot-07.jpg",
         grad: "linear-gradient(135deg, #3F3F46, #4A5D4E)",
         details: [
-          "从 IFC 地下通道直达汝矣岛站，坐 5 号线 2 站到孔德站，换 6 号线（往新内方向）5 站到汉江镇站 3 号口出，全程仅换乘 1 次，出来直接从高处往下逛最省腿。",
+          "从汉江镇站 3 号口高处往下走最省腿，顺路逛完一整个白天。",
           "必逛旗舰店：Mardi、Emis、Marithe、Rockfish、Nonfiction、Tamburins、Depound。",
-          "男生回血咖啡：Anthracite 汉南、Blue Bottle、Milestone Coffee；元旦优先逛大牌旗舰店并用 Naver Map 查营业。"
+          "午餐可直接在汉南洞吃土豆汤/韩餐/意面，累了随时钻进街边咖啡馆回血；元旦个别小店可能公休，出发前用 Naver Map 查一下「영업중」。"
         ],
         warn: "汉南洞上下坡极多，务必穿好走的鞋，从汉江镇站3号口往下走！"
       },
@@ -1814,77 +2012,77 @@ const DAYS_DATA = {
 
 const DEADLINES = [
   {
-    date: "01.01",
-    title: "现代百货元旦闭馆",
-    action: "已挪至 1.4 周一上午逛，1.1 改去汉南洞+弘大"
+    date: "12.31",
+    title: "理发别超时 · 广藏 21:30 截单",
+    action: "15:45准时进店只做剪吹（别加烫染）；18:00先吃生牛肉，晚了易售罄"
   },
   {
-    date: "12.31",
-    title: "广藏市场 21:30 关门",
-    action: "15:45理发 → 18:00先吃饭 → 再逛东大门nyunyu"
+    date: "01.01",
+    title: "DDP 跨年 01:30 前必须进地铁",
+    action: "跨年夜中心区封路打不到车，地铁延至约凌晨2点，务必01:30前进站"
   },
   {
     date: "01.04",
-    title: "13:30 准时上 6007",
-    action: "10:30冲现代百货 → 12:50取行李 → 13:30出发去机场"
+    title: "13:30 酒店门口准时上 6007",
+    action: "现代百货12:45必须撤、12:50取行李，错过会挤爆机场退税与提货时间"
   }
 ];
 
 const PITFALLS = [
   {
     id: 1,
-    level: "致命",
+    level: "高危",
     levelCls: "lv-red",
-    title: "1月1日汝矣岛现代百货闭馆",
-    summary: "已挪至 1.4 周一上午逛",
-    detail: "韩国现代/乐天/新世界百货 1月1日法定闭馆。已将现代百货调至 1月4日周一 10:30 开门直冲；1月1日 4人汇合改去 IFC Mall 缓冲 + 汉南洞逛拍 + 弘大晚餐微醺。"
+    title: "下机先买 T-money 卡并充韩元现金",
+    summary: "充交通卡和广藏市场小吃只收现金",
+    detail: "韩国地铁公交不能直接刷微信/支付宝，T-money 卡充值也只收韩元现金（建议每人先充 30,000₩）。12.31 下仁川机场后先在便利店买卡充现金，同时留点现金买广藏市场摊位小吃。"
   },
   {
     id: 2,
     level: "高危",
     levelCls: "lv-red",
-    title: "31日理发超时错过广藏市场",
-    summary: "提前约好15:45剪吹 → 先吃饭再逛街",
-    detail: "12:15 落地到酒店已近 15:00，若理发做烫染极易超时导致广藏市场生牛肉 21:30 关门或售罄。理发务必提前约好 15:45 只做剪吹（1h），18:00 先吃广藏市场，再去通宵营业的东大门 nyunyu。"
+    title: "01.03 Forever 明洞店 14:00 切勿迟到 + 带护照原件",
+    summary: "迟到易被取消，没护照原件无法退税",
+    detail: "已约 14:00，务必 13:50 前到店登记；优先选无创项目（LDM水滴/光电紧致），慎选强破皮项目免得次日不好上妆；结账主动要 Tax Refund 退税单，当晚忌辣忌酒。"
   },
   {
     id: 3,
     level: "高危",
     levelCls: "lv-red",
-    title: "跨年 0 点散场交通熔断",
-    summary: "DDP 01:30 前进地铁，别等打车",
-    detail: "跨年夜中心区封路且零下极寒街头根本打不到车。东大门 DDP 散场走 2/4/5号线疏散最快，地铁延长运营至约凌晨 2 点，务必在 01:30 前进站回汝矣岛。"
+    title: "Olive Young 退税千万别走自助机",
+    summary: "带护照原件排人工柜台，满 15,000₩ 当场扣税",
+    detail: "在 Olive Young 明洞旗舰店单笔满 15,000₩，一定要排人工收银台并出示护照原件（照片无效！），直接当场减税最省事；走自助结账机退不了税，去机场再排退税队很亏。"
   },
   {
     id: 4,
     level: "中危",
     levelCls: "lv-amber",
-    title: "3日做完皮肤科吃辣脊骨汤泛红",
-    summary: "脊骨汤改中午吃，晚上吃参鸡汤",
-    detail: "已把元堂脊骨土豆汤调到 1月3日中午吃，下午去明洞周日营业的审美皮肤科做无创项目，晚上改吃清淡暖胃的百济参鸡汤或神仙雪浓汤。"
+    title: "01.01 汉南洞元旦个别小店休 + 20:00 陆续关门",
+    summary: "去之前先用 Naver Map 查「영업중（营业中）」",
+    detail: "元旦大牌旗舰店多在 11:00–12:00 开门，部分私人买手店/小馆子可能公休或提前打烊；务必先用 Naver Map 核对营业状态，别白爬陡坡。记得从汉江镇站 3 号口高处往下逛，反着走全是上坡极费腿。"
   },
   {
     id: 5,
     level: "中危",
     levelCls: "lv-amber",
-    title: "韩国外卖 App 游客无法实名下单",
-    summary: "请酒店前台代订或用 Shuttle",
-    detail: "Baemin / Coupang Eats 需要韩国本地手机号与外国人登陆证，游客 99% 下不了单。2日晚直接请肯辛顿酒店前台电话代订桥村/BHC 炸鸡，或用支持支付宝的 Shuttle Delivery。"
+    title: "夜宵炸鸡别下韩国外卖 App，直接找酒店前台",
+    summary: "Baemin 游客下不了单，出示工具页韩语卡请前台代订",
+    detail: "韩国本土外卖 App（Baemin / Coupang Eats）需韩国本地手机号与登陆证，游客 99% 下不了单。01.02 晚回酒店直接去前台亮出「工具」页订炸鸡韩语卡请前台电话代订桥村/BHC，或用支持支付宝的 Shuttle Delivery。"
   },
   {
     id: 6,
     level: "中危",
     levelCls: "lv-amber",
-    title: "4日退房与回程机场退税卡点",
-    summary: "12:50取行李，13:30准时上 6007大巴",
-    detail: "已按 13:30 从酒店出发去机场安排（约 14:45 抵达，退税与免税提货极从容）。09:50 先退房寄行李，赶 10:30 现代百货开门逛到 12:45，12:50 回酒店拿行李，13:30 门口准时坐 6007 大巴。"
+    title: "夜归留意 23:40 末班地铁 + 机场退税顺序别反",
+    summary: "23:40 前进地铁站；返程先扫码退税再托运",
+    detail: "01.01 弘大酒吧返程走 2号线转 9号线，务必 23:40 前进站赶末班车；零下街头极难打车，若打车优先用 Uber 并把定位移到大马路边。01.04 仁川机场流程：先去自助退税机扫退税单 → 再办理托运安检 → 禁区内领退税款和提免税货。"
   }
 ];
 
 const RULES = [
-  { icon: "🗺️", title: "Naver Map", desc: "放弃Google，直接复制韩文搜" },
-  { icon: "🚕", title: "3km内可打车", desc: "超过3km优先地铁，短途4人打车才划算" },
-  { icon: "🛂", title: "护照原件", desc: "Olive Young 满1.5万韩元当场退税" }
+  { icon: "🗺️", title: "Naver Map", desc: "放弃Google，查店先看营业中" },
+  { icon: "🛂", title: "护照原件", desc: "免税/退税/皮肤科均认原件" },
+  { icon: "🚕", title: "打车用 Uber", desc: "3km内打车，远路优先地铁" }
 ];
 
 const PHRASES = [
@@ -1957,6 +2155,7 @@ module.exports = {
       }
 
       function copyText(text, customMsg) {
+        if (!text) return;
         const done = () => showToast(customMsg || ("已复制：" + text), customMsg ? 2000 : 1600);
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
@@ -2155,7 +2354,7 @@ module.exports = {
         modalText = kr;
         document.getElementById("modal-cn").textContent = cn;
         document.getElementById("modal-kr").textContent = kr;
-        document.getElementById("modal-sub").textContent = sub;
+        document.getElementById("modal-sub").textContent = sub || "";
         document.getElementById("modal-mask").classList.add("open");
       }
 
@@ -2217,7 +2416,326 @@ module.exports = {
         `).join("");
       }
 
-      /* -------- Tools Page -------- */
+      /* -------- Tools Page: Bidirectional Voice + Text Translator -------- */
+      const OFFLINE_DICT = {
+        "可刷支付宝吗": { ko: "알리페이 결제 되나요?", rom: "allipei gyeolje doenayo?" },
+        "有中文菜单吗": { ko: "중국어 메뉴판 있나요?", rom: "junggugeo menyupan innayo?" },
+        "请帮我打包": { ko: "포장해 주세요.", rom: "pojanghae juseyo." },
+        "洗手间在哪": { ko: "화장실 어디예요?", rom: "hwajangsil eodiyeyo?" },
+        "不要放香菜/葱": { ko: "고수랑 파는 빼 주세요.", rom: "gosurang paneun ppae juseyo." },
+        "请帮我办退税": { ko: "텍스 리펀 해주세요.", rom: "tekseu ripeon haejuseyo." },
+        "不要放辣": { ko: "맵지 않게 해주세요.", rom: "maepji anhge haejuseyo." },
+        "不放辣": { ko: "맵지 않게 해주세요.", rom: "maepji anhge haejuseyo." },
+        "少辣": { ko: "덜 맵게 해주세요.", rom: "deol maepge haejuseyo." },
+        "请帮我订炸鸡送到房间": { ko: "치킨 배달 주문 도와주실 수 있나요?", rom: "chikin baedal jumun dowajusil su innayo?" },
+        "请送我去汝矣岛肯辛顿酒店": { ko: "여의도 켄싱턴 호텔로 가주세요.", rom: "yeouido kensingteon hotello gajuseyo." },
+        "请给我冰水": { ko: "차가운 물 좀 주세요.", rom: "chagaun mul jom juseyo." },
+        "结账": { ko: "계산해 주세요.", rom: "gyesanhae juseyo." },
+        "买单": { ko: "계산해 주세요.", rom: "gyesanhae juseyo." },
+        "多少钱": { ko: "얼마예요?", rom: "eolmayeyo?" },
+        "可以刷卡吗": { ko: "카드 결제 되나요?", rom: "kadeu gyeolje doenayo?" },
+        "有新的吗": { ko: "새 상품으로 주실 수 있나요?", rom: "sae sangpumeuro jusil su innayo?" },
+        "请在这里停车": { ko: "여기서 세워 주세요.", rom: "yeogiseo sewo juseyo." }
+      };
+
+      let trDir = "zh2ko";
+      let trLastSource = "";
+      let trLastOutput = "";
+      let trLastRom = "";
+      let recognition = null;
+      let isRecording = false;
+      let translateSeq = 0;
+
+      const trDirBtn = document.getElementById("tr-dir-btn");
+      const trDirLabel = document.getElementById("tr-dir-label");
+      const trClearBtn = document.getElementById("tr-clear-btn");
+      const trInput = document.getElementById("tr-input");
+      const trMicBtn = document.getElementById("tr-mic-btn");
+      const trGoBtn = document.getElementById("tr-go-btn");
+      const trResult = document.getElementById("tr-result");
+      const trOut = document.getElementById("tr-out");
+      const trRom = document.getElementById("tr-rom");
+      const trStatus = document.getElementById("tr-status");
+
+      function updateTrUiForDir() {
+        if (trDir === "zh2ko") {
+          trDirLabel.textContent = "中文 → 韩语";
+          trInput.placeholder = "输入中文，或点下方语音直接说…";
+          if (!isRecording) trMicBtn.textContent = "🎙️ 语音说中文";
+        } else {
+          trDirLabel.textContent = "韩语 → 中文";
+          trInput.placeholder = "输入韩语，或点下方让对方说韩语…";
+          if (!isRecording) trMicBtn.textContent = "🎙️ 听对方说韩语";
+        }
+      }
+
+      function syncClearBtn() {
+        trClearBtn.classList.toggle("show", trInput.value.trim().length > 0);
+      }
+
+      function showTrResult(outText, romText, statusText) {
+        trOut.textContent = outText || "";
+        trRom.textContent = romText || "";
+        trRom.style.display = romText ? "block" : "none";
+        trStatus.textContent = statusText || "";
+        trStatus.style.display = statusText ? "block" : "none";
+        trResult.classList.add("show");
+      }
+
+      function lookupOfflineExact(text, dir) {
+        const clean = text.trim();
+        if (dir === "zh2ko") {
+          if (OFFLINE_DICT[clean]) return OFFLINE_DICT[clean];
+        } else {
+          for (const [zh, obj] of Object.entries(OFFLINE_DICT)) {
+            if (obj.ko === clean || obj.ko.replace(/[.?!]/g, "") === clean.replace(/[.?!]/g, "")) {
+              return { ko: zh, rom: "" };
+            }
+          }
+        }
+        return null;
+      }
+
+      function lookupOfflineSubstr(text, dir) {
+        const clean = text.trim();
+        if (dir === "zh2ko") {
+          for (const [zh, obj] of Object.entries(OFFLINE_DICT)) {
+            if (clean.includes(zh) || zh.includes(clean)) return obj;
+          }
+        } else {
+          for (const [zh, obj] of Object.entries(OFFLINE_DICT)) {
+            const k = obj.ko.replace(/[.?!]/g, "");
+            if (clean.includes(k) || k.includes(clean)) return { ko: zh, rom: "" };
+          }
+        }
+        return null;
+      }
+
+      async function fetchWithTimeout(url, ms) {
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), ms);
+        try {
+          return await fetch(url, { signal: ctrl.signal });
+        } finally {
+          clearTimeout(timer);
+        }
+      }
+
+      async function translateGoogle(text, dir) {
+        const sl = dir === "zh2ko" ? "zh-CN" : "ko";
+        const tl = dir === "zh2ko" ? "ko" : "zh-CN";
+        const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${sl}&tl=${tl}&dt=t&dt=rm&q=${encodeURIComponent(text)}`;
+        const res = await fetchWithTimeout(url, 3500);
+        if (!res.ok) throw new Error("Google HTTP " + res.status);
+        const data = await res.json();
+        const segs = Array.isArray(data && data[0]) ? data[0] : [];
+        const translated = segs.map((s) => (s && s[0]) || "").join("").trim();
+        if (!translated) throw new Error("Empty Google result");
+        let rom = "";
+        if (dir === "zh2ko") {
+          const lastSeg = segs[segs.length - 1];
+          if (lastSeg && typeof lastSeg[2] === "string") {
+            rom = lastSeg[2].trim();
+          }
+        }
+        return { text: translated, rom, note: "" };
+      }
+
+      async function translateMyMemory(text, dir) {
+        const pair = dir === "zh2ko" ? "zh-CN|ko" : "ko|zh-CN";
+        const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=${encodeURIComponent(pair)}`;
+        const res = await fetchWithTimeout(url, 6000);
+        if (!res.ok) throw new Error("MyMemory HTTP " + res.status);
+        const data = await res.json();
+        if (!data || data.responseStatus !== 200 || (data.responseData && data.quotaFinished)) {
+          throw new Error("MyMemory unavailable");
+        }
+        const translated = (data.responseData && data.responseData.translatedText || "").trim();
+        if (!translated) throw new Error("Empty MyMemory result");
+        return { text: translated, rom: "", note: "备用通道" };
+      }
+
+      async function doTranslate() {
+        const text = trInput.value.trim();
+        if (!text) {
+          showToast("先输入或说一句话");
+          return;
+        }
+        const seq = ++translateSeq;
+        trLastSource = text;
+
+        const exact = lookupOfflineExact(text, trDir);
+        if (exact) {
+          trLastOutput = exact.ko;
+          trLastRom = exact.rom || "";
+          showTrResult(trLastOutput, trLastRom, "常用短句（离线可用）");
+          return;
+        }
+
+        trLastOutput = "";
+        trLastRom = "";
+        showTrResult("翻译中…", "", "");
+
+        try {
+          const g = await translateGoogle(text, trDir);
+          if (seq !== translateSeq) return;
+          trLastOutput = g.text;
+          trLastRom = g.rom;
+          showTrResult(trLastOutput, trLastRom, g.note);
+          return;
+        } catch (e1) {}
+
+        try {
+          const m = await translateMyMemory(text, trDir);
+          if (seq !== translateSeq) return;
+          trLastOutput = m.text;
+          trLastRom = m.rom;
+          showTrResult(trLastOutput, trLastRom, m.note);
+          return;
+        } catch (e2) {}
+
+        if (seq !== translateSeq) return;
+        const sub = lookupOfflineSubstr(text, trDir);
+        if (sub) {
+          trLastOutput = sub.ko;
+          trLastRom = sub.rom || "";
+          showTrResult(trLastOutput, trLastRom, "离线匹配短句");
+        } else {
+          showTrResult("", "", "当前离线无法联网翻译，可使用上方快捷短句或下方亮屏急救卡");
+        }
+      }
+
+      trDirBtn.addEventListener("click", () => {
+        if (isRecording && recognition) {
+          try { recognition.stop(); } catch (e) {}
+        }
+        trDir = trDir === "zh2ko" ? "ko2zh" : "zh2ko";
+        updateTrUiForDir();
+        if (trLastOutput) {
+          trInput.value = trLastOutput;
+          syncClearBtn();
+          doTranslate();
+        }
+      });
+
+      trClearBtn.addEventListener("click", () => {
+        trInput.value = "";
+        trLastSource = "";
+        trLastOutput = "";
+        trLastRom = "";
+        syncClearBtn();
+        trResult.classList.remove("show");
+        trInput.focus();
+      });
+
+      trInput.addEventListener("input", syncClearBtn);
+      trInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" && !e.shiftKey) {
+          e.preventDefault();
+          doTranslate();
+        }
+      });
+      trGoBtn.addEventListener("click", doTranslate);
+
+      document.querySelectorAll("#tr-chips .chip-btn").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          trDir = "zh2ko";
+          updateTrUiForDir();
+          trInput.value = chip.dataset.zh;
+          syncClearBtn();
+          doTranslate();
+        });
+      });
+
+      /* -------- Voice Input (Web Speech API) -------- */
+      trMicBtn.addEventListener("click", () => {
+        const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SR) {
+          trInput.focus();
+          showToast("请用 Safari/浏览器打开，或直接点键盘 🎤 语音输入", 2400);
+          return;
+        }
+        if (isRecording && recognition) {
+          try { recognition.stop(); } catch (e) {}
+          return;
+        }
+        try {
+          recognition = new SR();
+          recognition.lang = trDir === "zh2ko" ? "zh-CN" : "ko-KR";
+          recognition.interimResults = true;
+          recognition.continuous = false;
+
+          let latestText = "";
+          recognition.onstart = () => {
+            isRecording = true;
+            trMicBtn.classList.add("recording");
+            trMicBtn.textContent = "⏹ 正在听… 点此结束";
+          };
+          recognition.onresult = (event) => {
+            let transcript = "";
+            for (let i = 0; i < event.results.length; i++) {
+              transcript += event.results[i][0].transcript;
+            }
+            latestText = transcript.trim();
+            trInput.value = latestText;
+            syncClearBtn();
+          };
+          recognition.onerror = (event) => {
+            if (event.error === "not-allowed" || event.error === "service-not-allowed") {
+              showToast("未开启麦克风权限，请用键盘 🎤 或手动输入", 2400);
+            } else if (event.error === "no-speech") {
+              showToast("没听到声音，再试一次");
+            } else if (event.error !== "aborted") {
+              showToast("语音识别失败，可直接打字或用键盘 🎤");
+            }
+          };
+          recognition.onend = () => {
+            isRecording = false;
+            trMicBtn.classList.remove("recording");
+            updateTrUiForDir();
+            if (trInput.value.trim()) {
+              doTranslate();
+            }
+          };
+          recognition.start();
+        } catch (e) {
+          isRecording = false;
+          trMicBtn.classList.remove("recording");
+          updateTrUiForDir();
+          trInput.focus();
+          showToast("请用 Safari/浏览器打开，或直接点键盘 🎤 语音输入", 2400);
+        }
+      });
+
+      /* -------- Result Actions: Speak / Modal / Copy -------- */
+      document.getElementById("tr-speak-btn").addEventListener("click", () => {
+        if (!trLastOutput) return;
+        if (!("speechSynthesis" in window)) {
+          showToast("当前浏览器不支持语音播报");
+          return;
+        }
+        try {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(trLastOutput);
+          utter.lang = trDir === "zh2ko" ? "ko-KR" : "zh-CN";
+          utter.rate = 0.92;
+          window.speechSynthesis.speak(utter);
+        } catch (e) {
+          showToast("播报失败，可直接放大展示给对方看");
+        }
+      });
+
+      document.getElementById("tr-modal-btn").addEventListener("click", () => {
+        if (!trLastOutput) return;
+        openModal(trLastSource, trLastOutput, trLastRom);
+      });
+
+      document.getElementById("tr-copy-btn").addEventListener("click", () => {
+        if (!trLastOutput) return;
+        copyText(trLastOutput);
+      });
+
+      /* -------- Tools Page: Phrases / Converter / Checklist -------- */
       function renderPhrases() {
         const grid = document.getElementById("phrase-grid");
         grid.innerHTML = PHRASES.map((p, idx) => `
@@ -2250,7 +2768,7 @@ module.exports = {
         inputKrw.value = isNaN(val) ? "" : String(Math.round(val * RATE));
       });
 
-      document.querySelectorAll(".chip-btn").forEach((chip) => {
+      document.querySelectorAll("#rate-chips .chip-btn").forEach((chip) => {
         chip.addEventListener("click", () => {
           const val = parseFloat(chip.dataset.val);
           inputKrw.value = String(val);
@@ -2296,7 +2814,6 @@ module.exports = {
       renderChecklist();
     })();
   </script>
-
   <script>
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
