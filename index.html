@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="referrer" content="no-referrer" />
   <meta name="robots" content="noindex, nofollow" />
   <meta name="theme-color" content="#F7F6F2" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -1235,6 +1236,16 @@
       margin-top: calc(16 * var(--rpx));
     }
 
+    .tr-mic-note {
+      font-size: calc(20 * var(--rpx));
+      color: var(--faint);
+      margin-top: calc(14 * var(--rpx));
+      line-height: 1.5;
+    }
+    .tr-mic-note.warn {
+      color: var(--accent);
+    }
+
     .tr-result {
       display: none;
       margin-top: calc(20 * var(--rpx));
@@ -1480,6 +1491,8 @@
             <div class="tr-mic-btn clickable press-fade" id="tr-mic-btn">🎙️ 语音说中文</div>
             <div class="tr-go-btn clickable press-fade" id="tr-go-btn">翻译</div>
           </div>
+
+          <div class="tr-mic-note" id="tr-mic-note">💡 微信或国内网络若网页麦克风无效，点上方输入框用手机键盘自带 🎤 也能语音说中/韩文</div>
 
           <div class="quick-chips tr-chips" id="tr-chips">
             <div class="chip-btn clickable press-fade" data-zh="可刷支付宝吗">可刷支付宝吗</div>
@@ -2442,6 +2455,7 @@ module.exports = {
       let trLastSource = "";
       let trLastOutput = "";
       let trLastRom = "";
+      let lastNetEnv = "unknown";
       let recognition = null;
       let isRecording = false;
       let translateSeq = 0;
@@ -2451,7 +2465,9 @@ module.exports = {
       const trClearBtn = document.getElementById("tr-clear-btn");
       const trInput = document.getElementById("tr-input");
       const trMicBtn = document.getElementById("tr-mic-btn");
+      const trMicNote = document.getElementById("tr-mic-note");
       const trGoBtn = document.getElementById("tr-go-btn");
+      const trSpeakBtn = document.getElementById("tr-speak-btn");
       const trResult = document.getElementById("tr-result");
       const trOut = document.getElementById("tr-out");
       const trRom = document.getElementById("tr-rom");
@@ -2579,6 +2595,7 @@ module.exports = {
         try {
           const g = await translateGoogle(text, trDir);
           if (seq !== translateSeq) return;
+          lastNetEnv = "google";
           trLastOutput = g.text;
           trLastRom = g.rom;
           showTrResult(trLastOutput, trLastRom, g.note);
@@ -2588,6 +2605,7 @@ module.exports = {
         try {
           const m = await translateMyMemory(text, trDir);
           if (seq !== translateSeq) return;
+          lastNetEnv = "cn";
           trLastOutput = m.text;
           trLastRom = m.rom;
           showTrResult(trLastOutput, trLastRom, m.note);
@@ -2647,12 +2665,25 @@ module.exports = {
         });
       });
 
-      /* -------- Voice Input (Web Speech API) -------- */
+      /* -------- Voice Input (Web Speech API + Clear Fallback Guidance) -------- */
+      const isWeChat = /MicroMessenger/i.test(navigator.userAgent || "");
+      const isStandaloneIOS = (window.navigator.standalone === true) ||
+        (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches && /iPhone|iPad|iPod/i.test(navigator.userAgent || ""));
+
+      function guideToKeyboardMic(msg) {
+        trMicNote.classList.add("warn");
+        trInput.focus();
+        showToast(msg, 2800);
+      }
+
       trMicBtn.addEventListener("click", () => {
+        if (isWeChat) {
+          guideToKeyboardMic("微信内不支持网页麦克风，请直接点输入框用键盘 🎤 语音");
+          return;
+        }
         const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
         if (!SR) {
-          trInput.focus();
-          showToast("请用 Safari/浏览器打开，或直接点键盘 🎤 语音输入", 2400);
+          guideToKeyboardMic("当前浏览器不支持网页语音，请点输入框用键盘 🎤");
           return;
         }
         if (isRecording && recognition) {
@@ -2660,69 +2691,234 @@ module.exports = {
           return;
         }
         try {
-          recognition = new SR();
-          recognition.lang = trDir === "zh2ko" ? "zh-CN" : "ko-KR";
-          recognition.interimResults = true;
-          recognition.continuous = false;
+          const rec = new SR();
+          recognition = rec;
+          rec.lang = trDir === "zh2ko" ? "zh-CN" : "ko-KR";
+          rec.interimResults = true;
+          rec.continuous = false;
 
-          let latestText = "";
-          recognition.onstart = () => {
+          let finalTxt = "";
+          let hasNewSpeech = false;
+          let hadRecError = false;
+          let stoppedManually = false;
+
+          rec.onstart = () => {
             isRecording = true;
             trMicBtn.classList.add("recording");
             trMicBtn.textContent = "⏹ 正在听… 点此结束";
           };
-          recognition.onresult = (event) => {
-            let transcript = "";
-            for (let i = 0; i < event.results.length; i++) {
-              transcript += event.results[i][0].transcript;
+          rec.onresult = (event) => {
+            let interimTxt = "";
+            for (let i = event.resultIndex; i < event.results.length; i++) {
+              const chunk = event.results[i][0] ? event.results[i][0].transcript : "";
+              if (event.results[i].isFinal) {
+                finalTxt += chunk;
+              } else {
+                interimTxt += chunk;
+              }
             }
-            latestText = transcript.trim();
-            trInput.value = latestText;
-            syncClearBtn();
-          };
-          recognition.onerror = (event) => {
-            if (event.error === "not-allowed" || event.error === "service-not-allowed") {
-              showToast("未开启麦克风权限，请用键盘 🎤 或手动输入", 2400);
-            } else if (event.error === "no-speech") {
-              showToast("没听到声音，再试一次");
-            } else if (event.error !== "aborted") {
-              showToast("语音识别失败，可直接打字或用键盘 🎤");
+            const combined = (finalTxt + interimTxt).trim();
+            if (combined) {
+              hasNewSpeech = true;
+              trInput.value = combined;
+              syncClearBtn();
             }
           };
-          recognition.onend = () => {
+          rec.onerror = (event) => {
+            hadRecError = true;
+            const err = event && event.error;
+            if (err === "not-allowed" || err === "service-not-allowed") {
+              guideToKeyboardMic(
+                isStandaloneIOS
+                  ? "桌面图标模式下网页麦克风受限，请直接点键盘 🎤 语音输入"
+                  : "未开启麦克风权限，请直接点输入框用键盘 🎤 语音输入"
+              );
+            } else if (err === "network") {
+              guideToKeyboardMic("国内网络无法连谷歌语音，请直接点键盘 🎤（到韩国后可用）");
+            } else if (err === "language-not-supported") {
+              guideToKeyboardMic("系统不支持该语种网页识别，请用键盘 🎤 或打字");
+            } else if (err === "no-speech") {
+              showToast("没听到声音，靠近麦克风再试一次");
+            } else if (err !== "aborted" && !stoppedManually) {
+              guideToKeyboardMic("网页语音暂不可用，请直接点输入框用键盘 🎤");
+            }
+          };
+          rec.onend = () => {
+            if (recognition === rec) recognition = null;
             isRecording = false;
             trMicBtn.classList.remove("recording");
             updateTrUiForDir();
-            if (trInput.value.trim()) {
+            if (hasNewSpeech && !hadRecError && trInput.value.trim()) {
               doTranslate();
             }
           };
-          recognition.start();
+
+          const origStop = rec.stop.bind(rec);
+          rec.stop = () => {
+            stoppedManually = true;
+            origStop();
+          };
+          rec.start();
         } catch (e) {
           isRecording = false;
           trMicBtn.classList.remove("recording");
           updateTrUiForDir();
-          trInput.focus();
-          showToast("请用 Safari/浏览器打开，或直接点键盘 🎤 语音输入", 2400);
+          guideToKeyboardMic("网页语音启动失败，请直接点输入框用键盘 🎤");
         }
       });
 
-      /* -------- Result Actions: Speak / Modal / Copy -------- */
-      document.getElementById("tr-speak-btn").addEventListener("click", () => {
-        if (!trLastOutput) return;
+      /* -------- Result Actions: Online MP3 TTS + Fixed SpeechSynthesis Fallback -------- */
+      const ttsAudio = new Audio();
+      ttsAudio.preload = "none";
+      let currentUtter = null;
+      let speakSeq = 0;
+      let speakTimer = null;
+
+      if ("speechSynthesis" in window) {
+        try {
+          window.speechSynthesis.getVoices();
+          window.speechSynthesis.onvoiceschanged = () => {
+            try { window.speechSynthesis.getVoices(); } catch (e) {}
+          };
+        } catch (e) {}
+      }
+
+      function resetSpeakBtn() {
+        trSpeakBtn.textContent = "🔊 朗读";
+      }
+
+      function clearSpeakHandlers() {
+        if (speakTimer) {
+          clearTimeout(speakTimer);
+          speakTimer = null;
+        }
+        ttsAudio.onplaying = null;
+        ttsAudio.onended = null;
+        ttsAudio.onerror = null;
+      }
+
+      function speakWithNativeTTS(text, dir, seq) {
+        if (seq !== speakSeq) return;
         if (!("speechSynthesis" in window)) {
-          showToast("当前浏览器不支持语音播报");
+          resetSpeakBtn();
+          showToast("当前浏览器不支持朗读，请直接放大展示给对方看", 2200);
           return;
         }
         try {
-          window.speechSynthesis.cancel();
-          const utter = new SpeechSynthesisUtterance(trLastOutput);
-          utter.lang = trDir === "zh2ko" ? "ko-KR" : "zh-CN";
-          utter.rate = 0.92;
-          window.speechSynthesis.speak(utter);
+          const synth = window.speechSynthesis;
+          const targetLang = dir === "zh2ko" ? "ko-KR" : "zh-CN";
+          const prefix = dir === "zh2ko" ? "ko" : "zh";
+          const voices = synth.getVoices ? (synth.getVoices() || []) : [];
+          const matchedVoice =
+            voices.find((v) => v.lang && v.lang.toLowerCase() === targetLang.toLowerCase()) ||
+            voices.find((v) => v.lang && v.lang.toLowerCase().startsWith(prefix));
+
+          const startSpeak = () => {
+            if (seq !== speakSeq) return;
+            const utter = new SpeechSynthesisUtterance(text);
+            currentUtter = utter;
+            utter.lang = targetLang;
+            if (matchedVoice) utter.voice = matchedVoice;
+            utter.rate = 0.92;
+            let started = false;
+            utter.onstart = () => {
+              started = true;
+              if (seq === speakSeq) trSpeakBtn.textContent = "🔊 播放中…";
+            };
+            utter.onend = () => {
+              if (seq === speakSeq) resetSpeakBtn();
+            };
+            utter.onerror = () => {
+              if (seq === speakSeq) {
+                resetSpeakBtn();
+                showToast("朗读失败，可直接点「放大展示」给对方看");
+              }
+            };
+            try { synth.resume(); } catch (e) {}
+            synth.speak(utter);
+            setTimeout(() => {
+              if (seq === speakSeq && !started && !synth.speaking) {
+                resetSpeakBtn();
+                if (voices.length > 0 && !matchedVoice) {
+                  showToast("手机未装该语种语音包，请点「放大展示」给对方看", 2400);
+                } else {
+                  showToast("未发出声音，请关闭手机静音键或点「放大展示」", 2400);
+                }
+              }
+            }, 1400);
+          };
+
+          if (synth.speaking || synth.pending) {
+            synth.cancel();
+            setTimeout(startSpeak, 80);
+          } else {
+            startSpeak();
+          }
         } catch (e) {
-          showToast("播报失败，可直接放大展示给对方看");
+          resetSpeakBtn();
+          showToast("朗读失败，可直接放大展示给对方看");
         }
+      }
+
+      trSpeakBtn.addEventListener("click", () => {
+        if (!trLastOutput) return;
+        const seq = ++speakSeq;
+        clearSpeakHandlers();
+        try { ttsAudio.pause(); ttsAudio.currentTime = 0; } catch (e) {}
+
+        const text = trLastOutput;
+        const dir = trDir;
+
+        if (!navigator.onLine || text.length > 180) {
+          trSpeakBtn.textContent = "🔊 播放中…";
+          speakWithNativeTTS(text, dir, seq);
+          return;
+        }
+
+        const q = encodeURIComponent(text);
+        const baiduUrl = `https://fanyi.baidu.com/gettts?lan=${dir === "zh2ko" ? "kor" : "zh"}&text=${q}&spd=3&source=web`;
+        const googleUrl = `https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=${dir === "zh2ko" ? "ko" : "zh-CN"}&q=${q}`;
+        const urls = lastNetEnv === "google" ? [googleUrl, baiduUrl] : [baiduUrl, googleUrl];
+        let idx = 0;
+
+        const tryNextAudio = () => {
+          if (seq !== speakSeq) return;
+          clearSpeakHandlers();
+          if (idx >= urls.length) {
+            speakWithNativeTTS(text, dir, seq);
+            return;
+          }
+          const src = urls[idx++];
+          let settled = false;
+          ttsAudio.onplaying = () => {
+            settled = true;
+            if (speakTimer) { clearTimeout(speakTimer); speakTimer = null; }
+            if (seq === speakSeq) trSpeakBtn.textContent = "🔊 播放中…";
+          };
+          ttsAudio.onended = () => {
+            clearSpeakHandlers();
+            if (seq === speakSeq) resetSpeakBtn();
+          };
+          ttsAudio.onerror = () => {
+            if (!settled && seq === speakSeq) tryNextAudio();
+          };
+          speakTimer = setTimeout(() => {
+            if (!settled && seq === speakSeq) {
+              try { ttsAudio.pause(); } catch (e) {}
+              tryNextAudio();
+            }
+          }, 3500);
+          ttsAudio.src = src;
+          const p = ttsAudio.play();
+          if (p && typeof p.catch === "function") {
+            p.catch(() => {
+              if (!settled && seq === speakSeq) tryNextAudio();
+            });
+          }
+        };
+
+        trSpeakBtn.textContent = "🔊 加载中…";
+        tryNextAudio();
       });
 
       document.getElementById("tr-modal-btn").addEventListener("click", () => {
