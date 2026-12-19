@@ -1,4 +1,4 @@
-const CACHE_NAME = "seoul-nye-2026-v3";
+const CACHE_NAME = "seoul-nye-2026-v4";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
@@ -50,15 +50,13 @@ self.addEventListener("fetch", (event) => {
   if (req.mode === "navigate" || url.pathname.endsWith("/") || url.pathname.endsWith("/index.html")) {
     event.respondWith(
       caches.open(CACHE_NAME).then((cache) =>
-        cache.match("./index.html").then((cached) => {
-          const fetched = fetch(req)
-            .then((res) => {
-              if (res && res.ok) cache.put("./index.html", res.clone());
-              return res;
-            })
-            .catch(() => cached);
-          return cached || fetched;
-        })
+        Promise.race([
+          fetch(req, { cache: "no-cache" }).then((res) => {
+            if (res && res.ok) cache.put("./index.html", res.clone());
+            return res;
+          }),
+          new Promise((_, reject) => setTimeout(() => reject(new Error("timeout")), 2500))
+        ]).catch(() => cache.match("./index.html").then((cached) => cached || fetch(req)))
       )
     );
     return;

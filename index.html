@@ -2458,6 +2458,7 @@ module.exports = {
       let lastNetEnv = "unknown";
       let recognition = null;
       let isRecording = false;
+      let isStartingRec = false;
       let translateSeq = 0;
 
       const trDirBtn = document.getElementById("tr-dir-btn");
@@ -2690,7 +2691,16 @@ module.exports = {
           try { recognition.stop(); } catch (e) {}
           return;
         }
+        if (isStartingRec) return;
+        isStartingRec = true;
+        clearSpeakHandlers();
+        try { ttsAudio.pause(); ttsAudio.removeAttribute("src"); ttsAudio.load(); } catch (e) {}
+        resetSpeakBtn();
         try {
+          if (recognition) {
+            try { recognition.abort(); } catch (e) {}
+            recognition = null;
+          }
           const rec = new SR();
           recognition = rec;
           rec.lang = trDir === "zh2ko" ? "zh-CN" : "ko-KR";
@@ -2703,6 +2713,7 @@ module.exports = {
           let stoppedManually = false;
 
           rec.onstart = () => {
+            isStartingRec = false;
             isRecording = true;
             trMicBtn.classList.add("recording");
             trMicBtn.textContent = "⏹ 正在听… 点此结束";
@@ -2745,6 +2756,7 @@ module.exports = {
           };
           rec.onend = () => {
             if (recognition === rec) recognition = null;
+            isStartingRec = false;
             isRecording = false;
             trMicBtn.classList.remove("recording");
             updateTrUiForDir();
@@ -2760,6 +2772,7 @@ module.exports = {
           };
           rec.start();
         } catch (e) {
+          isStartingRec = false;
           isRecording = false;
           trMicBtn.classList.remove("recording");
           updateTrUiForDir();
@@ -2862,9 +2875,12 @@ module.exports = {
 
       trSpeakBtn.addEventListener("click", () => {
         if (!trLastOutput) return;
+        if (isRecording && recognition) {
+          try { recognition.stop(); } catch (e) {}
+        }
         const seq = ++speakSeq;
         clearSpeakHandlers();
-        try { ttsAudio.pause(); ttsAudio.currentTime = 0; } catch (e) {}
+        try { ttsAudio.pause(); } catch (e) {}
 
         const text = trLastOutput;
         const dir = trDir;
@@ -2897,6 +2913,7 @@ module.exports = {
           };
           ttsAudio.onended = () => {
             clearSpeakHandlers();
+            try { ttsAudio.removeAttribute("src"); ttsAudio.load(); } catch (e) {}
             if (seq === speakSeq) resetSpeakBtn();
           };
           ttsAudio.onerror = () => {
@@ -2907,7 +2924,7 @@ module.exports = {
               try { ttsAudio.pause(); } catch (e) {}
               tryNextAudio();
             }
-          }, 3500);
+          }, 4500);
           ttsAudio.src = src;
           const p = ttsAudio.play();
           if (p && typeof p.catch === "function") {
