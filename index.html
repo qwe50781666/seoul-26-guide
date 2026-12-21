@@ -1643,19 +1643,19 @@ const DAYS_DATA = {
       {
         startTime: "15:45",
         timeRange: "15:45–17:15",
-        shortTitle: "AVA Hair 理发",
-        fullTitle: "明洞理发 · AVA Hair 明洞中心店",
-        oneLiner: "剪发+造型约1小时，需提前预约",
+        shortTitle: "JUNO Hair 理发",
+        fullTitle: "明洞理发 · JUNO HAIR 明洞街店",
+        oneLiner: "剪发+造型约1小时，需提前1周预约",
         tag: "需预约",
         tagType: "accent",
         transitDot: "dot-l4",
-        transitText: "地铁 9号线(9호선) 国会议事堂站(국회의사당역) → 铜雀站(동작역) 换 4号线(4호선) → 明洞站(명동역) 6号口(6번 출구)步行可达，约35分",
-        kr: "에이바헤어 명동센터점",
+        transitText: "地铁 9号线(9호선) 国会议事堂站(국회의사당역) → 铜雀站(동작역) 换 4号线(4호선) → 明洞站(명동역)，约35分",
+        kr: "준오헤어 명동스트리트점",
         img: "./assets/spot-02.jpg",
         grad: "linear-gradient(135deg, #27272A, #52525B)",
         details: [
           "只做「剪发 + 韩式吹风造型」（1–1.5h），避开 3h+ 烫染。",
-          "提前存好 2–3 张发型参考图，可通过 Naver / Fresha 提前预约（서울 중구 명동4길 42 2층）。",
+          "提前存好 2–3 张发型参考图，明洞街店支持英文/中文沟通。",
           "时间充裕可顺路在新世界百货本馆前花 10 分钟拍巨幕灯光墙。"
         ],
         warn: "务必提前预约 15:45–16:00 进店，避免挤压晚饭时间"
@@ -1808,28 +1808,48 @@ const DAYS_DATA = {
   },
   3: {
     people: "4人全天",
-    routeNodes: ["圣水洞", "水芹菜汤", "首尔林", "酒店炸鸡"],
-    tip: "周六正午排队狠，14:30错峰吃水芹菜汤；回酒店请前台代订炸鸡",
+    routeNodes: ["圣水潮牌", "GRAILZ", "水芹菜汤", "首尔林", "酒店炸鸡"],
+    tip: "圣水站3号口由东往西顺路不折返：先逛东侧咖啡潮牌 → 12点逛GRAILZ → 往西经Dior/Tamburins → 14:30错峰吃水芹菜汤",
     tipType: "calm",
     spots: [
       {
         startTime: "10:30",
-        timeRange: "10:30–14:15",
-        shortTitle: "圣水洞旗舰店",
-        fullTitle: "圣水洞核心区（Dior / Tamburins / 潮牌）",
-        oneLiner: "连武场街暴走 · Onion废墟咖啡回血",
-        tag: "出片",
+        timeRange: "10:30–12:00",
+        shortTitle: "圣水东侧 · 潮牌咖啡",
+        fullTitle: "圣水站3号口东侧（Onion / Empty / EQL / Matin Kim）",
+        oneLiner: "演武场街东段开逛 · 喝早咖等GRAILZ开门",
+        tag: "逛拍",
         tagType: "olive",
         transitDot: "dot-l2",
-        transitText: "地铁 9号线(9호선) 国会议事堂站(국회의사당역)坐1站 → 堂山站(당산역) 换 2号线(2호선) → 圣水站(성수역) 3·4号口(3·4번 출구)，约45分",
-        kr: "디올 성수",
+        transitText: "地铁 9号线(9호선) 国会议事堂站(국회의사당역)坐1站 → 堂山站(당산역) 换 2号线(2호선) → 圣水站(성수역) 3号口(3번 출구)，约45分",
+        kr: "이큐엘 성수",
         img: "./assets/spot-10.jpg",
         grad: "linear-gradient(135deg, #27272A, #4A5D4E)",
         details: [
-          "核心动线：Dior圣水外墙 → Tamburins地下空间 → EQL / Musinsa Empty / Matin Kim / Stand Oil。",
-          "回血咖啡馆：Onion 圣水、大林仓库（工业废墟风，男女都好拍）。"
+          "从圣水站 3 号口出站先逛东段：Onion 圣水 / 大林仓库喝早咖回血 → Musinsa Empty / EQL / Matin Kim / Stand Oil。",
+          "12:00 顺路步行 5 分钟直奔演武场 13 街的 GRAILZ。"
         ],
         warn: ""
+      },
+      {
+        startTime: "12:00",
+        timeRange: "12:00–14:15",
+        shortTitle: "GRAILZ 圣水店",
+        fullTitle: "GRAILZ 圣水洞实体店（& 西段 Dior / Tamburins）",
+        oneLiner: "必逛高街潮牌 · 演武场13街2楼 → 顺路西行Dior",
+        tag: "必逛",
+        tagType: "accent",
+        transitDot: "dot-walk",
+        transitText: "从 EQL / 圣水站 3 号口沿演武场街步行约5–8分钟 → 演武场13街(연무장13길 4) 2楼",
+        kr: "그레일즈 성수",
+        img: "./assets/spot-04.jpg",
+        grad: "linear-gradient(135deg, #18181B, #3F3F46)",
+        details: [
+          "地址：서울 성동구 연무장13길 4, 2층（若 Naver 搜店名不准可直接搜门牌「연무장13길 4」）。",
+          "通常 11:00–12:00 开门（至 20:00），周六建议 12:00 到稳妥不吃闭门羹；出发前看一眼 IG @grailz_official 确认当日是否正常开放/弹窗。",
+          "逛完沿演武场街一路向西步行约 8 分钟，顺路打卡 Dior 圣水外墙（디올 성수）与对面 Tamburins 地下空间，直接衔接 4 号口旁的水芹菜汤，全程零折返。"
+        ],
+        warn: "部分时段为季节快闪/档期运营，出发前务必查 Naver Map 或 @grailz_official 确认营业状态！"
       },
       {
         startTime: "14:30",
@@ -1840,7 +1860,7 @@ const DAYS_DATA = {
         tag: "必吃",
         tagType: "accent",
         transitDot: "dot-walk",
-        transitText: "圣水站(성수역) 4号口(4번 출구) 附近步行约4分钟即到",
+        transitText: "从 Dior / Tamburins 步行约4分钟即到（圣水站 4号口 4번 출구 附近）",
         kr: "능동미나리 성수점",
         img: "./assets/spot-11.jpg",
         grad: "linear-gradient(135deg, #14532D, #166534)",
@@ -2112,7 +2132,7 @@ const CHECKLIST = [
   "少量韩元现金（充 T-money 卡 + 广藏市场）",
   "韩标圆孔转换插头（4人带2个+插排）",
   "暖贴（핫팩）+ 防风手套耳罩",
-  "提前预约：12.31 15:45 明洞 AVA Hair 理发",
+  "提前预约：12.31 15:45 明洞 JUNO Hair 理发",
   "确认预约：01.03 14:00 Forever 明洞店（带护照原件）"
 ];
 
