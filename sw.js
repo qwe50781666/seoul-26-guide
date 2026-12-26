@@ -1,4 +1,4 @@
-const CACHE_NAME = "seoul-nye-2026-v10";
+const CACHE_NAME = "seoul-nye-2026-v11";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
